@@ -1,9 +1,10 @@
 ---
-import Hero from "@/components/Hero.astro";
+import Hero from "@/components/hero/Hero.astro";
 import Mybutton from "@/components/MyButton";
+import ThemeToggle from "@/components/ThemeToggle";
 ---
 
 <section>
-  <Mybutton />
-  <!-- <Hero /> -->
+  <!-- <Mybutton /> -->
+  <Hero client:load  />
 </section>
