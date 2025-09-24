@@ -1,0 +1,50 @@
+---
+import Header from "@/components/header/Header";
+import { Footer } from "@/components/footer/Footer";
+import { Box, Grid, Typography } from "@mui/material";
+import Title from "@/components/title/Title";
+import { Button } from "@/components/button/Button";
+import { marginBody } from "@/styles/global";
+import ImagePeople from "@/components/imagePeople/ImagePeople";
+---
+
+<Header client:load />
+<Grid container spacing={2} sx={{ margin: marginBody }}>
+  <Grid
+    size={6}
+    sx={{
+      height: 550,
+      padding: "70px 0px",
+      display: "flex",
+      flexDirection: "column",
+      justifyContent: "space-evenly",
+    }}
+  >
+    <Title
+      client:load
+      title="Dive into Delights Of Delectable Food"
+      colorLastLetters
+    />
+    <Typography variant="body1">
+      Where Each Plate Weaves a Story of Culinary Mastery and Passionate
+      Craftsmanship
+    </Typography>
+    <Box>
+      <Button text="Order Now" />
+    </Box>
+  </Grid>
+  <Grid size={6}>
+    <Box
+      sx={{
+        width: "100%",
+        height: 500,
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+      }}
+    >
+      <ImagePeople />
+    </Box>
+  </Grid>
+</Grid>
+<Footer />
