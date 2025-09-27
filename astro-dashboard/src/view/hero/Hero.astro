@@ -6,6 +6,8 @@ import Title from "@/components/title/Title";
 import { Button } from "@/components/button/Button";
 import { marginBody } from "@/styles/global";
 import ImagePeople from "@/components/imagePeople/ImagePeople";
+import SimpleCard from "@/components/simple-card/SimpleCard";
+import { PlayArrow } from "@mui/icons-material";
 ---
 
 <Header client:load />
@@ -29,8 +31,26 @@ import ImagePeople from "@/components/imagePeople/ImagePeople";
       Where Each Plate Weaves a Story of Culinary Mastery and Passionate
       Craftsmanship
     </Typography>
-    <Box>
-      <Button text="Order Now" />
+    <Box
+      sx={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "flex-start",
+        gap: "30px",
+      }}
+    >
+      <Button text="Order Now" shadowPrimary />
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "flex-start",
+          gap: "15px",
+        }}
+      >
+        <Typography variant="body1" component="span">Watch Video</Typography>
+        <Button aloneIcon Icon={PlayArrow} transparent shadowNormal />
+      </Box>
     </Box>
   </Grid>
   <Grid size={6}>
@@ -41,10 +61,23 @@ import ImagePeople from "@/components/imagePeople/ImagePeople";
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
+        position: "relative",
       }}
     >
       <ImagePeople />
+      <Box
+        sx={{
+          width: "100%",
+          position: "absolute",
+          bottom: -95,
+          display: "flex",
+          justifyContent:"space-around"
+        }}
+      >
+        <SimpleCard image="/image/sc-1.png", title="Spicy noodles" price={18.00} star={3} />
+        <SimpleCard image="/image/sc-1.png", title="Vegetarian" price={23.00} star={4}/>
+      </Box>
     </Box>
   </Grid>
+  <Footer />
 </Grid>
-<Footer />

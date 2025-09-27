@@ -2,9 +2,18 @@
 import Hero from "@/view/hero/Hero.astro";
 import Mybutton from "@/components/MyButton";
 import ThemeToggle from "@/components/ThemeToggle";
+import Menu from "@/view/menu/Menu.astro";
+import { Box } from "@mui/material";
+import CarouselMenu from "@/components/carouselMenu/CarouselMenu";
+import type { EmblaOptionsType } from 'embla-carousel'
+const OPTIONS: EmblaOptionsType = { slidesToScroll: "auto" };
+const SLIDE_COUNT = 10;
+const SLIDES = Array.from(Array(SLIDE_COUNT).keys())
+
 ---
 
 <section>
   <!-- <Mybutton /> -->
-  <Hero client:load  />
+  <Hero client:load />
+  <CarouselMenu client:load slides={SLIDES} options={OPTIONS} />
 </section>

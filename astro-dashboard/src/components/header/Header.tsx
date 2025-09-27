@@ -1,7 +1,11 @@
 import { Button } from "../button/Button";
 import { Link } from "../link/Link";
 import type { PropsLinks } from "../link/Link";
-import { ShoppingBagOutlined, SearchOutlined, PhoneOutlined } from "@mui/icons-material";
+import {
+  ShoppingBagOutlined,
+  SearchOutlined,
+  PhoneOutlined,
+} from "@mui/icons-material";
 import Logo from "../logo/Logo";
 import { Box } from "@mui/material";
 import { navStyle } from "./style";
@@ -52,8 +56,8 @@ export default function Header() {
         })}
       </Box>
       <Box>
-        <Button aloneIcon Icon={SearchOutlined} />
-        <Button aloneIcon Icon={ShoppingBagOutlined} />
+        <Button aloneIcon Icon={SearchOutlined} transparent={true} />
+        <Button aloneIcon Icon={ShoppingBagOutlined} transparent />
         <Button text="Contact" Icon={PhoneOutlined} />
       </Box>
     </Box>
