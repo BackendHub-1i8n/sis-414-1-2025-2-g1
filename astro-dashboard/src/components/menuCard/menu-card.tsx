@@ -1,10 +1,13 @@
-import { Star } from "@mui/icons-material";
+import { Favorite, Star } from "@mui/icons-material";
 import { Box, Typography } from "@mui/material";
-import { styleCard, styleImageCard } from "./styles";
+import { styleCard, styleFavorite, styleImageCard } from "./styles";
 
 const MenuCard = () => {
   return (
     <Box sx={styleCard}>
+      <Box sx={styleFavorite}>
+        <Favorite/>
+      </Box>
       <img src="/image/menu1.png" style={styleImageCard}/>
       <Box>
         <Typography variant="h5">Fattoush salad</Typography>
