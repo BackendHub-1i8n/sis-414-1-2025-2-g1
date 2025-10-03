@@ -8,7 +8,6 @@ import { PlayArrow } from "@mui/icons-material";
 import { Box, Grid, Typography } from "@mui/material";
 ---
 
-
 <Grid container spacing={2} sx={{ margin: marginBody }} client:load>
   <Grid
     size={6}
@@ -69,11 +68,23 @@ import { Box, Grid, Typography } from "@mui/material";
           position: "absolute",
           bottom: -95,
           display: "flex",
-          justifyContent:"space-around"
+          justifyContent: "space-around",
         }}
       >
-        <SimpleCard image="/image/sc-1.png", title="Spicy noodles" price={18.00} star={3} />
-        <SimpleCard image="/image/sc-1.png", title="Vegetarian" price={23.00} star={4}/>
+        <SimpleCard
+          image="/image/sc-1.png"
+          ,
+          title="Spicy noodles"
+          price={18.0}
+          star={3}
+        />
+        <SimpleCard
+          image="/image/sc-1.png"
+          ,
+          title="Vegetarian"
+          price={23.0}
+          star={4}
+        />
       </Box>
     </Box>
   </Grid>

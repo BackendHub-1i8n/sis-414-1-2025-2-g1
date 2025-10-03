@@ -11,9 +11,11 @@
   },
   "dependencies": {
     "@astrojs/check": "^0.3.1",
+    "@astrojs/netlify": "^6.5.11",
     "@astrojs/node": "^7.0.0",
     "@astrojs/react": "^3.0.7",
     "@astrojs/tailwind": "^5.0.3",
+    "@astrojs/vercel": "^8.2.8",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@headlessui/react": "^1.7.17",
