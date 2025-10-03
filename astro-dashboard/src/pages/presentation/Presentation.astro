@@ -2,8 +2,8 @@
 import CarouselMenu from "@/components/carouselMenu/CarouselMenu";
 import { Footer } from "@/components/footer/Footer";
 import Header from "@/components/header/Header";
-import Hero from "@/view/hero/Hero.astro";
-import type { EmblaOptionsType } from 'embla-carousel';
+import Hero from "../../view/hero/Hero.astro";
+import type { EmblaOptionsType } from "embla-carousel";
 const OPTIONS: EmblaOptionsType = { slidesToScroll: "auto" };
 const SLIDE_COUNT = 10;
 const SLIDES = Array.from(Array(SLIDE_COUNT).keys());
@@ -13,5 +13,5 @@ const SLIDES = Array.from(Array(SLIDE_COUNT).keys());
   <Header client:load />
   <Hero client:load />
   <CarouselMenu client:load slides={SLIDES} options={OPTIONS} />
-  <Footer client:load/>
+  <Footer client:load />
 </section>

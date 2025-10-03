@@ -1,13 +1,12 @@
-import { PhoneOutlined } from "@mui/icons-material";
 import { IconButton, Button as MButton } from "@mui/material";
 import SvgIcon from "@mui/material/SvgIcon";
 import {
-  btnButton,
   bgPrimaryButton,
   bgSecondaryButton,
-  bgTransparentButton,
-  bgShadownPrimaryButton,
   bgShadownNormalButton,
+  bgShadownPrimaryButton,
+  bgTransparentButton,
+  btnButton,
 } from "./style";
 type SvgIconComponent = typeof SvgIcon;
 interface propsButton {
@@ -25,7 +24,6 @@ export const Button = ({
   text,
   aloneIcon = false,
   Icon,
-  primary = true,
   secondary,
   transparent,
   shadowNormal,
