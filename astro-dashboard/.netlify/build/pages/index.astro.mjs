@@ -9,13 +9,7 @@ const $$Astro = createAstro("http://localhost:4321");
 const $$Index = createComponent(($$result, $$props, $$slots) => {
   const Astro2 = $$result.createAstro($$Astro, $$props, $$slots);
   Astro2.self = $$Index;
-  return renderTemplate`<!-- <ThemeLayoutProvider client:load> -->${renderComponent($$result, "Layout", $$Layout, { "title": "Welcome to Astro." }, { "default": ($$result2) => renderTemplate` ${renderComponent($$result2, "Presentation", $$Presentation, {})} ` })} <!-- </ThemeLayoutProvider> --> <!-- <ThemeProvider theme={appTheme}>
-  <CssBaseline enableColorScheme />
-
-  <Layout title="Welcome to Astro.">
-    <Presentation />
-  </Layout>
-</ThemeProvider> -->`;
+  return renderTemplate`${renderComponent($$result, "Layout", $$Layout, { "title": "Welcome to Astro." }, { "default": ($$result2) => renderTemplate` ${renderComponent($$result2, "Presentation", $$Presentation, {})} ` })}`;
 }, "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/astro-dashboard/src/pages/index.astro", void 0);
 
 const $$file = "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/astro-dashboard/src/pages/index.astro";
