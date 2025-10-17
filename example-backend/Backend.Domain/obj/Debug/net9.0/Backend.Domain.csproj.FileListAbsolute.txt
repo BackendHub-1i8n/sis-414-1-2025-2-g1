@@ -1,0 +1,12 @@
+/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/example-backend/Backend.Domain/bin/Debug/net9.0/Backend.Domain.deps.json
+/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/example-backend/Backend.Domain/bin/Debug/net9.0/Backend.Domain.dll
+/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/example-backend/Backend.Domain/bin/Debug/net9.0/Backend.Domain.pdb
+/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/example-backend/Backend.Domain/obj/Debug/net9.0/Backend.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/example-backend/Backend.Domain/obj/Debug/net9.0/Backend.Domain.AssemblyInfoInputs.cache
+/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/example-backend/Backend.Domain/obj/Debug/net9.0/Backend.Domain.AssemblyInfo.cs
+/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/example-backend/Backend.Domain/obj/Debug/net9.0/Backend.Domain.csproj.CoreCompileInputs.cache
+/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/example-backend/Backend.Domain/obj/Debug/net9.0/Backend.Domain.sourcelink.json
+/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/example-backend/Backend.Domain/obj/Debug/net9.0/Backend.Domain.dll
+/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/example-backend/Backend.Domain/obj/Debug/net9.0/refint/Backend.Domain.dll
+/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/example-backend/Backend.Domain/obj/Debug/net9.0/Backend.Domain.pdb
+/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/example-backend/Backend.Domain/obj/Debug/net9.0/ref/Backend.Domain.dll
