@@ -1,8 +1,8 @@
 
 using Backend.Domain.Services;
+using Backend.Domain.Services.Interfaces;
 using Backend.Domain.Repositories;
 using Backend.Infrastructure.Persistence.InMemory;
-using Backend.Infrastructure.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,8 +13,12 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 // DI Onion
-builder.Services.AddSingleton<IProductRepository, InMemoryProductRepository>();
-builder.Services.AddScoped<IProductService, ProductService>();
+// Domain (casos de uso)
+builder.Services.AddScoped<IProductService, ProductService>(); // interfaz → implementacion
+
+// Infrastructure (adapters tecnicos / repos)
+builder.Services.AddSingleton<IProductRepository, InMemoryProductRepository>(); // o AddScoped si es EF (si el repositorio usa Entity Framework (DbContext))
+
 
 var app = builder.Build();
 

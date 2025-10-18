@@ -509,7 +509,7 @@
       "Backend.Domain >= 1.0.0",
       "Backend.Infrastructure >= 1.0.0",
       "Microsoft.AspNetCore.OpenApi >= 9.0.10",
-      "swashbuckle.aspnetcore >= 9.0.6"
+      "Swashbuckle.AspNetCore >= 9.0.6"
     ]
   },
   "packageFolders": {
@@ -518,11 +518,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/example-backend/Backend.WebApi/Backend.WebApi.csproj",
+      "projectUniqueName": "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/EXEMPLOS/example-backend/Backend.WebApi/Backend.WebApi.csproj",
       "projectName": "Backend.WebApi",
-      "projectPath": "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/example-backend/Backend.WebApi/Backend.WebApi.csproj",
+      "projectPath": "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/EXEMPLOS/example-backend/Backend.WebApi/Backend.WebApi.csproj",
       "packagesPath": "/home/blade-liger/.nuget/packages/",
-      "outputPath": "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/example-backend/Backend.WebApi/obj/",
+      "outputPath": "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/EXEMPLOS/example-backend/Backend.WebApi/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/home/blade-liger/.nuget/NuGet/NuGet.Config"
@@ -537,11 +537,11 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "projectReferences": {
-            "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/example-backend/Backend.Domain/Backend.Domain.csproj": {
-              "projectPath": "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/example-backend/Backend.Domain/Backend.Domain.csproj"
+            "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/EXEMPLOS/example-backend/Backend.Domain/Backend.Domain.csproj": {
+              "projectPath": "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/EXEMPLOS/example-backend/Backend.Domain/Backend.Domain.csproj"
             },
-            "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/example-backend/Backend.Infrastructure/Backend.Infrastructure.csproj": {
-              "projectPath": "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/example-backend/Backend.Infrastructure/Backend.Infrastructure.csproj"
+            "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/EXEMPLOS/example-backend/Backend.Infrastructure/Backend.Infrastructure.csproj": {
+              "projectPath": "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/EXEMPLOS/example-backend/Backend.Infrastructure/Backend.Infrastructure.csproj"
             }
           }
         }
@@ -566,7 +566,7 @@
             "target": "Package",
             "version": "[9.0.10, )"
           },
-          "swashbuckle.aspnetcore": {
+          "Swashbuckle.AspNetCore": {
             "target": "Package",
             "version": "[9.0.6, )"
           }

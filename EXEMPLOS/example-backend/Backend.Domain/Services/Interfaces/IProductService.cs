@@ -1,12 +1,10 @@
-﻿// Archivo sugerido: Backend.Domain/Services/IProductService.cs
-// Explicacion detallada (sin tildes, lenguaje simple para estudiantes):
 // - Esta interfaz define el contrato de logica de negocio para manejar productos.
 // - Los servicios del dominio aplican reglas, validaciones y coordinan la comunicacion entre repositorios y controladores.
 // - Aqui solo se define "que hace" el servicio, no "como lo hace".
 
 using Backend.Domain.Entities; // Importa la clase Product para poder usarla en las firmas de los metodos
 
-namespace Backend.Domain.Services; // Namespace: agrupa las interfaces o clases de servicios del dominio
+namespace Backend.Domain.Services.Interfaces; // Namespace: agrupa las interfaces o clases de servicios del dominio
 
 // interface: contrato que define las operaciones que debe cumplir un servicio de productos
 public interface IProductService

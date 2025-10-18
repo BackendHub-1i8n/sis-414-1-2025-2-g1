@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "lPtI9WB/gTw=",
+  "dgSpecHash": "gKxzEYyhiDo=",
   "success": true,
-  "projectFilePath": "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/example-backend/Backend.WebApi/Backend.WebApi.csproj",
+  "projectFilePath": "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/EXEMPLOS/example-backend/Backend.WebApi/Backend.WebApi.csproj",
   "expectedPackageFiles": [
     "/home/blade-liger/.nuget/packages/microsoft.aspnetcore.openapi/9.0.10/microsoft.aspnetcore.openapi.9.0.10.nupkg.sha512",
     "/home/blade-liger/.nuget/packages/microsoft.extensions.apidescription.server/9.0.0/microsoft.extensions.apidescription.server.9.0.0.nupkg.sha512",

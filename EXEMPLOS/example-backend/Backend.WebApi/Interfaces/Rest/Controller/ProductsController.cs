@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;                 // ASP.NET Core MVC: atributos y clases base para construir controladores HTTP
-using Backend.Domain.Services;                 // IProductService: capa de servicios con logica de negocio
+using Backend.Domain.Services.Interfaces;                 // IProductService: capa de servicios con logica de negocio
 using Backend.WebApi.Interfaces.Rest.Dto;      // ProductDto: modelo que se expone por la API
 using Backend.WebApi.Interfaces.Rest.Mappers;  // Extension ToDto(): convierte entidad Product a ProductDto
 

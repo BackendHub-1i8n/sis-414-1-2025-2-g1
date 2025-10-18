@@ -1,6 +1,4 @@
-﻿// Archivo sugerido: Backend.Infrastructure/Persistence/InMemory/InMemoryProductRepository.cs
-// Explicacion detallada (sin tildes, lenguaje simple para estudiantes):
-// - Implementa IProductRepository guardando los datos en memoria (sin base de datos).
+﻿// - Implementa IProductRepository guardando los datos en memoria (sin base de datos).
 // - Ideal para pruebas, ejemplos o entorno de desarrollo.
 // - No persistira datos entre ejecuciones del programa.
 

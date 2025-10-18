@@ -24,11 +24,11 @@ carpeta-donde-guardo-el-proyecto/
 ├─ Backend.Domain/
 │  ├─ Entities/
 │  └─ Services/
+│  │  └─ Interfaces/
 │  └─ Repositories/
 ├─ Backend.Infrastructure/
 │  ├─ Persistence/
 │  │  └─ InMemory/
-│  └─ Services/
 └─ Backend.WebApi/  (WebApi)
    └─ Interfaces/
       └─ Rest/
@@ -62,9 +62,9 @@ Backend.WebApi/Backend.WebApi.csproj
 ## Creando el codigo base
 Se debe seguir el siguiente orden en la creacion de archivos para poder poner en practica la estructura que acabamos de crear
 
-1.- Domain: Entidad → Repo (interface) → Servicio (interface).
+1.- Domain: Entidad → Repositorio (interface) → Servicio (interface) -> Servicio (Implementacion).
 
-2.- Infrastructure: Repo (impl) → Servicio (impl).
+2.- Infrastructure: Persistencia (implementacion).
 
 3.- WebApi: DTO → Mapper → Controller → Registro en DI.
 
@@ -184,8 +184,6 @@ Notas para estudiantes:
 ```
 ### Creamos el servicio en /Backend.Domain/Repositories/IProductService.cs
 ```cs
-// Archivo sugerido: Backend.Domain/Services/IProductService.cs
-// Explicacion detallada (sin tildes, lenguaje simple para estudiantes):
 // - Esta interfaz define el contrato de logica de negocio para manejar productos.
 // - Los servicios del dominio aplican reglas, validaciones y coordinan la comunicacion entre repositorios y controladores.
 // - Aqui solo se define "que hace" el servicio, no "como lo hace".
@@ -221,6 +219,66 @@ Notas adicionales:
 - Un servicio no almacena datos, solo los procesa o valida.
 - Se usa junto a un repositorio para separar logica de negocio de acceso a datos.
 - Ejemplo de uso: el controlador llama al servicio para obtener productos, y el servicio llama al repositorio.
+*/
+
+```
+### Creamos el servicio en /Backend.Infrastructure/Persistence/ProductService.cs
+```cs
+// - Implementa la logica de negocio para productos usando un repositorio inyectado.
+// - Aplica el patron Servicio: coordina reglas de negocio y delega el acceso a datos al repositorio.
+// - Usa constructor primario (caracteristica moderna de C#) para inyectar dependencias.
+
+using Backend.Domain.Services;     // Interface IProductService (contrato del servicio de dominio)
+using Backend.Domain.Repositories; // Interface IProductRepository (contrato del repositorio)
+using Backend.Domain.Entities;     // Entidad Product
+using Backend.Domain.Services.Interfaces;
+
+namespace Backend.Domain.Services; // Capa de dominio: implementaciones concretas de servicios
+
+// sealed: evita herencia; esta clase es final.
+// ProductService(IProductRepository repo): constructor primario. Inyeccion de dependencias (DI).
+// - El runtime (por ejemplo ASP.NET Core) proveera una instancia de IProductRepository al crear este servicio.
+public sealed class ProductService(IProductRepository repo) : IProductService
+{
+    // GetAllAsync: devuelve todos los productos
+    // - No implementa logica adicional aqui; delega directo al repositorio.
+    // - En un caso real, aqui podrias aplicar reglas (filtrar, ordenar, validar) antes de retornar.
+    // - CancellationToken ct permite cancelar si la operacion se vuelve innecesaria.
+    public Task<IReadOnlyList<Product>> GetAllAsync(CancellationToken ct = default)
+        => repo.GetAllAsync(ct); // expression-bodied member: sintaxis corta para delegar la llamada
+
+    // GetByIdAsync: obtiene un producto por su Guid Id
+    // - Delegacion al repositorio. Retorna null si no existe.
+    // - En logica real podrias:
+    //   * validar el formato del Id
+    //   * lanzar excepciones de negocio si no se encuentra
+    //   * mapear a DTOs u otros modelos
+    public Task<Product?> GetByIdAsync(Guid id, CancellationToken ct = default)
+        => repo.GetByIdAsync(id, ct);
+
+    public Task<Product> CreateAsync(Product product, CancellationToken ct = default)
+    {
+        // aqui podrias validar reglas de negocio (por ejemplo price > 0, name no vacio)
+        // si todo ok, delega al repo
+        return repo.CreateAsync(product, ct);
+    }
+
+    public Task<bool> DeleteAsync(Guid id, CancellationToken ct = default)
+        => repo.DeleteAsync(id, ct);
+
+}
+
+
+/*
+Notas para estudiantes:
+- Diferencia Servicio vs Repositorio:
+  * Repositorio: acceso a datos (leer/escribir). No debe contener reglas de negocio.
+  * Servicio: coordina reglas de negocio, validaciones y orquesta uno o varios repositorios.
+- Inyeccion de dependencias:
+  * Permite cambiar IProductRepository por una implementacion distinta (InMemory, SQL, Mongo) sin tocar el servicio.
+  * Facilita pruebas unitarias creando dobles (mocks/fakes) para el repositorio.
+- Mejora posible:
+  * Agregar validaciones (Name no vacio, Price > 0) cuando crees o actualices productos (metodos que podrias agregar luego).
 */
 
 ```
@@ -290,65 +348,6 @@ Notas para estudiantes:
 - Este enfoque no es thread-safe: si varias hebras modificaran _items al mismo tiempo, podria haber problemas.
 - En una implementacion real con base de datos, GetAllAsync y GetByIdAsync harian llamadas asincronas reales (await).
 - Este repositorio es util para pruebas unitarias y para levantar rapido un ejemplo sin configurar DB.
-*/
-
-```
-### Creamos el servicio en /Backend.Infrastructure/Persistence/ProductService.cs
-```cs
-// - Implementa la logica de negocio para productos usando un repositorio inyectado.
-// - Aplica el patron Servicio: coordina reglas de negocio y delega el acceso a datos al repositorio.
-// - Usa constructor primario (caracteristica moderna de C#) para inyectar dependencias.
-
-using Backend.Domain.Services;     // Interface IProductService (contrato del servicio de dominio)
-using Backend.Domain.Repositories; // Interface IProductRepository (contrato del repositorio)
-using Backend.Domain.Entities;     // Entidad Product
-
-namespace Backend.Infrastructure.Services; // Capa de infraestructura: implementaciones concretas de servicios
-
-// sealed: evita herencia; esta clase es final.
-// ProductService(IProductRepository repo): constructor primario. Inyeccion de dependencias (DI).
-// - El runtime (por ejemplo ASP.NET Core) proveera una instancia de IProductRepository al crear este servicio.
-public sealed class ProductService(IProductRepository repo) : IProductService
-{
-  // GetAllAsync: devuelve todos los productos
-  // - No implementa logica adicional aqui; delega directo al repositorio.
-  // - En un caso real, aqui podrias aplicar reglas (filtrar, ordenar, validar) antes de retornar.
-  // - CancellationToken ct permite cancelar si la operacion se vuelve innecesaria.
-  public Task<IReadOnlyList<Product>> GetAllAsync(CancellationToken ct = default)
-      => repo.GetAllAsync(ct); // expression-bodied member: sintaxis corta para delegar la llamada
-
-  // GetByIdAsync: obtiene un producto por su Guid Id
-  // - Delegacion al repositorio. Retorna null si no existe.
-  // - En logica real podrias:
-  //   * validar el formato del Id
-  //   * lanzar excepciones de negocio si no se encuentra
-  //   * mapear a DTOs u otros modelos
-  public Task<Product?> GetByIdAsync(Guid id, CancellationToken ct = default)
-      => repo.GetByIdAsync(id, ct);
-
-  public Task<Product> CreateAsync(Product product, CancellationToken ct = default)
-  {
-    // aqui podrias validar reglas de negocio (por ejemplo price > 0, name no vacio)
-    // si todo ok, delega al repo
-    return repo.CreateAsync(product, ct);
-  }
-
-  public Task<bool> DeleteAsync(Guid id, CancellationToken ct = default)
-      => repo.DeleteAsync(id, ct);
-
-}
-
-
-/*
-Notas para estudiantes:
-- Diferencia Servicio vs Repositorio:
-  * Repositorio: acceso a datos (leer/escribir). No debe contener reglas de negocio.
-  * Servicio: coordina reglas de negocio, validaciones y orquesta uno o varios repositorios.
-- Inyeccion de dependencias:
-  * Permite cambiar IProductRepository por una implementacion distinta (InMemory, SQL, Mongo) sin tocar el servicio.
-  * Facilita pruebas unitarias creando dobles (mocks/fakes) para el repositorio.
-- Mejora posible:
-  * Agregar validaciones (Name no vacio, Price > 0) cuando crees o actualices productos (metodos que podrias agregar luego).
 */
 
 ```
@@ -508,9 +507,9 @@ Notas para estudiantes (sin tildes):
 ```cs
 
 using Backend.Domain.Services;
+using Backend.Domain.Services.Interfaces;
 using Backend.Domain.Repositories;
 using Backend.Infrastructure.Persistence.InMemory;
-using Backend.Infrastructure.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -521,8 +520,12 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 // DI Onion
-builder.Services.AddSingleton<IProductRepository, InMemoryProductRepository>();
-builder.Services.AddScoped<IProductService, ProductService>();
+// Domain (casos de uso)
+builder.Services.AddScoped<IProductService, ProductService>(); // interfaz → implementacion
+
+// Infrastructure (adapters tecnicos / repos)
+builder.Services.AddSingleton<IProductRepository, InMemoryProductRepository>(); // o AddScoped si es EF (si el repositorio usa Entity Framework (DbContext))
+
 
 var app = builder.Build();
 
@@ -533,4 +536,16 @@ app.UseSwaggerUI();
 app.MapControllers();
 
 app.Run();
+```
+
+### FLUJO DE TRABAJO INICIAL PARA ONION BASICO SIN BASE DE DATOS
+```cs
+HTTP CLIENTE REACT ASTRO → Controller (WebApi)
+                            → IProductService (Domain)
+                                → IProductRepository (Domain, interfaz)
+                                    → ProductRepositoryInMemory / EF (Infrastructure)
+                                ← Entidad de Dominio
+                            ← DTO/Respuesta
+HTTP CLIENTE REACT ASTRO ← HTTP
+
 ```
