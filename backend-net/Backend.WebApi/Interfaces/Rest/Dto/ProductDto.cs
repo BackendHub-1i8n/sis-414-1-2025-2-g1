@@ -1,8 +1,3 @@
 ﻿namespace Backend.WebApi.Interfaces.Rest.Dto;
 
-public sealed record ProductDto
-(
-    Guid id,
-    string name,
-    decimal Price
-);
+public sealed record ProductDto(Guid Id, string Name, decimal Price);

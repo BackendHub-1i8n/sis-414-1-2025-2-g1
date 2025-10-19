@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/backend-net/Backend.Domain/Backend.Domain.csproj": {}
+    "C:\\Users\\Blade-Liger\\Work\\ing-sistemas\\tecnologias-emergentes\\sis-414-1-2025-2-g1\\backend-net\\Backend.Domain\\Backend.Domain.csproj": {}
   },
   "projects": {
-    "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/backend-net/Backend.Domain/Backend.Domain.csproj": {
+    "C:\\Users\\Blade-Liger\\Work\\ing-sistemas\\tecnologias-emergentes\\sis-414-1-2025-2-g1\\backend-net\\Backend.Domain\\Backend.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/backend-net/Backend.Domain/Backend.Domain.csproj",
+        "projectUniqueName": "C:\\Users\\Blade-Liger\\Work\\ing-sistemas\\tecnologias-emergentes\\sis-414-1-2025-2-g1\\backend-net\\Backend.Domain\\Backend.Domain.csproj",
         "projectName": "Backend.Domain",
-        "projectPath": "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/backend-net/Backend.Domain/Backend.Domain.csproj",
-        "packagesPath": "/home/blade-liger/.nuget/packages/",
-        "outputPath": "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/backend-net/Backend.Domain/obj/",
+        "projectPath": "C:\\Users\\Blade-Liger\\Work\\ing-sistemas\\tecnologias-emergentes\\sis-414-1-2025-2-g1\\backend-net\\Backend.Domain\\Backend.Domain.csproj",
+        "packagesPath": "C:\\Users\\Blade-Liger\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Blade-Liger\\Work\\ing-sistemas\\tecnologias-emergentes\\sis-414-1-2025-2-g1\\backend-net\\Backend.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/blade-liger/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\Blade-Liger\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net9.0"
@@ -59,7 +59,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/home/blade-liger/Work/programs/NET-CORE/sdk/9.0.306/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.305/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

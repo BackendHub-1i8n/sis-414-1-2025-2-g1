@@ -1,13 +1,7 @@
-﻿using Backend.Domain.Entities;
+﻿namespace Backend.Domain.Repositories;
 
-namespace Backend.Domain.Repositories
+using Backend.Domain.Entities;
+public interface IProductRepository//que hace el repositorio
 {
-    public interface IProductRepository
-    {
-        Task<IReadOnlyList<Product>> GetAllAsync(CancellationToken ct = default);
-    }
+    Task<IReadOnlyList<Product>> GetAllAsyncBlade(CancellationToken ct = default);
 }
-
-
-
-

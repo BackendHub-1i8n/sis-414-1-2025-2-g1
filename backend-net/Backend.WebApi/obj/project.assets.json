@@ -2,7 +2,7 @@
   "version": 3,
   "targets": {
     "net9.0": {
-      "Microsoft.AspNetCore.OpenApi/9.0.10": {
+      "Microsoft.AspNetCore.OpenApi/9.0.9": {
         "type": "package",
         "dependencies": {
           "Microsoft.OpenApi": "1.6.17"
@@ -137,10 +137,10 @@
     }
   },
   "libraries": {
-    "Microsoft.AspNetCore.OpenApi/9.0.10": {
-      "sha512": "yAv5EDEi0Nkk75Vhxh6ppuXd/QIO8hzjGpAt/fGInMZWIX/mVwZ1IM50YFIWeLCVM8KDj0oFPQdcLeQ+9hEJsw==",
+    "Microsoft.AspNetCore.OpenApi/9.0.9": {
+      "sha512": "3Sina0gS/CTYt9XG6DUFPdXOmJui7e551U0kO2bIiDk3vZ2sctxxenN+cE1a5CrUpjIVZfZr32neWYYRO+Piaw==",
       "type": "package",
-      "path": "microsoft.aspnetcore.openapi/9.0.10",
+      "path": "microsoft.aspnetcore.openapi/9.0.9",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -149,7 +149,7 @@
         "THIRD-PARTY-NOTICES.TXT",
         "lib/net9.0/Microsoft.AspNetCore.OpenApi.dll",
         "lib/net9.0/Microsoft.AspNetCore.OpenApi.xml",
-        "microsoft.aspnetcore.openapi.9.0.10.nupkg.sha512",
+        "microsoft.aspnetcore.openapi.9.0.9.nupkg.sha512",
         "microsoft.aspnetcore.openapi.nuspec"
       ]
     },
@@ -508,24 +508,24 @@
     "net9.0": [
       "Backend.Domain >= 1.0.0",
       "Backend.Infrastructure >= 1.0.0",
-      "Microsoft.AspNetCore.OpenApi >= 9.0.10",
+      "Microsoft.AspNetCore.OpenApi >= 9.0.9",
       "swashbuckle.aspnetcore >= 9.0.6"
     ]
   },
   "packageFolders": {
-    "/home/blade-liger/.nuget/packages/": {}
+    "C:\\Users\\Blade-Liger\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/backend-net/Backend.WebApi/Backend.WebApi.csproj",
+      "projectUniqueName": "C:\\Users\\Blade-Liger\\Work\\ing-sistemas\\tecnologias-emergentes\\sis-414-1-2025-2-g1\\backend-net\\Backend.WebApi\\Backend.WebApi.csproj",
       "projectName": "Backend.WebApi",
-      "projectPath": "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/backend-net/Backend.WebApi/Backend.WebApi.csproj",
-      "packagesPath": "/home/blade-liger/.nuget/packages/",
-      "outputPath": "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/backend-net/Backend.WebApi/obj/",
+      "projectPath": "C:\\Users\\Blade-Liger\\Work\\ing-sistemas\\tecnologias-emergentes\\sis-414-1-2025-2-g1\\backend-net\\Backend.WebApi\\Backend.WebApi.csproj",
+      "packagesPath": "C:\\Users\\Blade-Liger\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\Blade-Liger\\Work\\ing-sistemas\\tecnologias-emergentes\\sis-414-1-2025-2-g1\\backend-net\\Backend.WebApi\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/home/blade-liger/.nuget/NuGet/NuGet.Config"
+        "C:\\Users\\Blade-Liger\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net9.0"
@@ -537,11 +537,11 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "projectReferences": {
-            "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/backend-net/Backend.Domain/Backend.Domain.csproj": {
-              "projectPath": "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/backend-net/Backend.Domain/Backend.Domain.csproj"
+            "C:\\Users\\Blade-Liger\\Work\\ing-sistemas\\tecnologias-emergentes\\sis-414-1-2025-2-g1\\backend-net\\Backend.Domain\\Backend.Domain.csproj": {
+              "projectPath": "C:\\Users\\Blade-Liger\\Work\\ing-sistemas\\tecnologias-emergentes\\sis-414-1-2025-2-g1\\backend-net\\Backend.Domain\\Backend.Domain.csproj"
             },
-            "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/backend-net/Backend.Infrastructure/Backend.Infrastructure.csproj": {
-              "projectPath": "/home/blade-liger/Work/sistemas/2025/tecnologias-emergentes/backend-net/Backend.Infrastructure/Backend.Infrastructure.csproj"
+            "C:\\Users\\Blade-Liger\\Work\\ing-sistemas\\tecnologias-emergentes\\sis-414-1-2025-2-g1\\backend-net\\Backend.Infrastructure\\Backend.Infrastructure.csproj": {
+              "projectPath": "C:\\Users\\Blade-Liger\\Work\\ing-sistemas\\tecnologias-emergentes\\sis-414-1-2025-2-g1\\backend-net\\Backend.Infrastructure\\Backend.Infrastructure.csproj"
             }
           }
         }
@@ -564,7 +564,7 @@
         "dependencies": {
           "Microsoft.AspNetCore.OpenApi": {
             "target": "Package",
-            "version": "[9.0.10, )"
+            "version": "[9.0.9, )"
           },
           "swashbuckle.aspnetcore": {
             "target": "Package",
@@ -590,7 +590,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/home/blade-liger/Work/programs/NET-CORE/sdk/9.0.306/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.305/PortableRuntimeIdentifierGraph.json"
       }
     }
   }
