@@ -17,4 +17,13 @@ public class ProductController(IProductService service) : ControllerBase
         var items = await service.GetAllAsyncLiger(ct);
         return Ok(items.Select(x => x.transformar_a_DTO()));
     }
+
+    [HttpPost]
+    public async Task<ActionResult<ProductDto>> CreateControllerBladeProduct([FromBody] ProductCreateDto body, CancellationToken ct)
+    {
+        var newProductCreate = await service.CreateServiceBladeProductAsync(body.transformar_a_entidad(), ct);
+        var productDto = newProductCreate.transformar_a_DTO();
+        //return CreatedAtAction(nameof(GetById), new { id = productDto.Id }, productDto);
+        return Ok(productDto);
+    }
 }

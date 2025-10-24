@@ -8,4 +8,9 @@ public static class ProductMapper
     {
         return new(p.Id, p.Name, p.Price);
     }
+
+    public static Product transformar_a_entidad(this ProductCreateDto p)
+    {
+        return new Product { Name = p.NameBlade, Price = p.PriceLiger };
+    }
 }
