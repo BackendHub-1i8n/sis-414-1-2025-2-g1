@@ -13,4 +13,9 @@ public static class ProductMapper
     {
         return new Product { Name = p.NameBlade, Price = p.PriceLiger };
     }
+
+    public static ProductResponseDto Tranformar_a_responseDto(Product p)
+    {
+        return new(p.Id, p.Name, p.Price, p.CreatedAt);
+    }
 }

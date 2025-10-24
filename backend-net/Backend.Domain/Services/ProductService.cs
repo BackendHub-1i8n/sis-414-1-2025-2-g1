@@ -7,17 +7,24 @@ using System.Threading.Tasks;
 using System.Collections.Generic;
 using System.Threading;
 
-public sealed class ProductService(IProductRepository repositotyProduct) : IProductService //como se hace el servicio
+public sealed class ProductService(IProductRepository repositoryProduct) : IProductService //como se hace (servicio)
 {
-    // public Task<IReadOnlyList<Product>> GetAllAsyncLiger(CancellationToken ct = default) => repositotyProduct.GetAllAsyncBlade(ct);
-    public Task<IReadOnlyList<Product>> GetAllAsyncLiger(CancellationToken ct = default)
+    public async Task<Product> CreateProductServiceAsync(string name, decimal price, CancellationToken ct = default)
     {
-        return repositotyProduct.GetAllAsyncBlade(ct);
-    }
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            throw new ArgumentException("Name is Null or exist white space, is required");
+        }
+        if (price < 0)
+        {
+            throw new ArgumentException("Price gte >= 0");
+        }
 
-    public Task<Product> CreateServiceBladeProductAsync(Product product, CancellationToken ct = default)
-    {
-        return repositotyProduct.CreateBladeFigueroaProductAsync(product, ct);
+        Console.WriteLine(name);
+        Console.WriteLine(price);
+        var newProduct = new Product { Name = name.Trim(), Price = price };
+        await repositoryProduct.CreateProductAsync(newProduct, ct);
+        await repositoryProduct.SaveChangesProductAsync(ct);
+        return newProduct;
     }
-
 }

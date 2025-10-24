@@ -11,19 +11,13 @@ using Microsoft.AspNetCore.Http.HttpResults;
 [Route("api/[controller]")]
 public class ProductController(IProductService service) : ControllerBase
 {
-    [HttpGet]
-    public async Task<ActionResult<IEnumerable<ProductDto>>> GetAllNose(CancellationToken ct)
-    {
-        var items = await service.GetAllAsyncLiger(ct);
-        return Ok(items.Select(x => x.transformar_a_DTO()));
-    }
-
     [HttpPost]
-    public async Task<ActionResult<ProductDto>> CreateControllerBladeProduct([FromBody] ProductCreateDto body, CancellationToken ct)
+    public async Task<ProductResponseDto> CreateProduct([FromBody] ProductCreateDto prodDto, CancellationToken ct)
     {
-        var newProductCreate = await service.CreateServiceBladeProductAsync(body.transformar_a_entidad(), ct);
-        var productDto = newProductCreate.transformar_a_DTO();
-        //return CreatedAtAction(nameof(GetById), new { id = productDto.Id }, productDto);
-        return Ok(productDto);
+        Console.WriteLine(prodDto.NameBlade);
+        Console.WriteLine(prodDto.PriceLiger);
+        var newProduct = await service.CreateProductServiceAsync(prodDto.NameBlade, prodDto.PriceLiger, ct);
+        var resp = ProductMapper.Tranformar_a_responseDto(newProduct);
+        return resp;
     }
 }

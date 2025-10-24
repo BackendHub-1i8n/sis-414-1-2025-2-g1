@@ -12,3 +12,5 @@ public sealed record ProductCreateDto
     decimal PriceLiger
 
 );
+
+public sealed record ProductResponseDto(Guid Id, string Name, decimal Price, DateTime CreatedAt);

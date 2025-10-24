@@ -2,7 +2,9 @@
 using Backend.Domain.Services;
 using Backend.Domain.Services.Interfaces;
 using Backend.Domain.Repositories;
-using Backend.Infrastructure.Persistence.InMemory;
+using Backend.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,9 +12,18 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+builder.Services.AddDbContext<AppDbContext>(opt =>
+{
+    var cs = builder.Configuration.GetConnectionString("Postgres");
+    opt.UseNpgsql(cs, npg => npg.MigrationsAssembly("Backend.Infrastructure"));
+    opt.UseSnakeCaseNamingConvention();
+});
+
+
 //DI ONION
+builder.Services.AddScoped<IProductRepository, ProductRepositoryEf>();
 builder.Services.AddScoped<IProductService, ProductService>();
-builder.Services.AddSingleton<IProductRepository, InMemoryProductRepository>();
+//builder.Services.AddSingleton<IProductRepository, InMemoryProductRepository>();
 
 
 // Add services to the container.
