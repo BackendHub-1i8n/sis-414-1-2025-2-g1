@@ -9,21 +9,31 @@ namespace Backend.Domain.Services.Interfaces; // Namespace: agrupa las interface
 // interface: contrato que define las operaciones que debe cumplir un servicio de productos
 public interface IProductService
 {
-    // GetAllAsync:
-    // - Obtiene todos los productos del sistema.
-    // - Task<IReadOnlyList<Product>>: tarea asincrona que retorna una lista de solo lectura de Product.
-    // - CancellationToken ct = default: parametro opcional que permite cancelar la operacion.
-    Task<IReadOnlyList<Product>> GetAllAsync(CancellationToken ct = default);
+    // Crea un nuevo producto aplicando reglas de negocio
+    // - name: nombre del producto, no debe ser vacio ni nulo
+    // - price: precio, debe ser mayor a 0
+    // - ct: token opcional para cancelar la operacion
+    // - return: el Product creado (ya con Id asignado)
+    // - puede lanzar excepcion si las validaciones fallan
+    Task<Product> CreateAsync(string name, decimal price, CancellationToken ct = default);
 
-    // GetByIdAsync:
-    // - Busca un producto especifico usando su identificador unico (Guid).
-    // - Retorna el producto encontrado o null si no existe.
-    // - Task<Product?> indica que el resultado puede ser nulo.
-    Task<Product?> GetByIdAsync(Guid id, CancellationToken ct = default);
+    // Lista todos los productos disponibles
+    // - return: coleccion de solo lectura con los productos existentes
+    // - ct: token opcional para cancelar
+    // - nota: en implementaciones grandes, podria incluir paginacion o filtros
+    Task<IReadOnlyList<Product>> ListAsync(CancellationToken ct = default);
 
+    // Obtiene un producto por su identificador unico
+    // - id: Guid del producto
+    // - return: Product si se encontro, null si no existe
+    // - ct: token opcional para cancelar
+    Task<Product?> GetAsync(Guid id, CancellationToken ct = default);
 
-    Task<Product> CreateAsync(Product product, CancellationToken ct = default);
-
+    // Elimina un producto existente
+    // - id: Guid del producto a eliminar
+    // - return: true si se elimino correctamente, false si no existia
+    // - ct: token opcional para cancelar
+    // - nota: la implementacion puede validar si el producto esta en uso antes de eliminarlo
     Task<bool> DeleteAsync(Guid id, CancellationToken ct = default);
 }
 

@@ -18,7 +18,6 @@ public sealed record ProductDto(
 
 
 /*
-Notas para estudiantes:
 - Por que no enviamos la entidad Product directamente?
   * Para proteger el dominio: evitar exponer propiedades internas o permitir cambios indeseados.
   * Para versionar la API sin romper la logica del dominio.

@@ -106,7 +106,6 @@ public class Product
 
 
 /*
-Notas utiles para estudiantes:
 - Donde colocar este archivo:
   Backend.Domain/
     Entities/
@@ -164,7 +163,7 @@ public interface IProductRepository
 
 
 /*
-Notas para estudiantes:
+
 - Por que usar interfaz?
   * Para poder cambiar la implementacion (por ejemplo, hoy en memoria, manana en SQL) sin cambiar el resto del codigo.
   * Facilita pruebas unitarias usando dobles (mocks/fakes).
@@ -182,15 +181,16 @@ Notas para estudiantes:
 */
 
 ```
-### Creamos el servicio en /Backend.Domain/Repositories/IProductService.cs
+### Creamos el servicio en /Backend.Domain/Repositories/Services/Interfaces/IProductService.cs
 ```cs
+
+namespace Backend.Domain.Services.Interfaces; // Namespace: agrupa las interfaces o clases de servicios del dominio
 // - Esta interfaz define el contrato de logica de negocio para manejar productos.
 // - Los servicios del dominio aplican reglas, validaciones y coordinan la comunicacion entre repositorios y controladores.
 // - Aqui solo se define "que hace" el servicio, no "como lo hace".
 
 using Backend.Domain.Entities; // Importa la clase Product para poder usarla en las firmas de los metodos
 
-namespace Backend.Domain.Services; // Namespace: agrupa las interfaces o clases de servicios del dominio
 
 // interface: contrato que define las operaciones que debe cumplir un servicio de productos
 public interface IProductService
@@ -270,7 +270,7 @@ public sealed class ProductService(IProductRepository repo) : IProductService
 
 
 /*
-Notas para estudiantes:
+
 - Diferencia Servicio vs Repositorio:
   * Repositorio: acceso a datos (leer/escribir). No debe contener reglas de negocio.
   * Servicio: coordina reglas de negocio, validaciones y orquesta uno o varios repositorios.
@@ -344,7 +344,7 @@ public sealed class InMemoryProductRepository : IProductRepository
 
 
 /*
-Notas para estudiantes:
+
 - Este enfoque no es thread-safe: si varias hebras modificaran _items al mismo tiempo, podria haber problemas.
 - En una implementacion real con base de datos, GetAllAsync y GetByIdAsync harian llamadas asincronas reales (await).
 - Este repositorio es util para pruebas unitarias y para levantar rapido un ejemplo sin configurar DB.
@@ -373,7 +373,7 @@ public sealed record ProductDto(
 
 
 /*
-Notas para estudiantes:
+
 - Por que no enviamos la entidad Product directamente?
   * Para proteger el dominio: evitar exponer propiedades internas o permitir cambios indeseados.
   * Para versionar la API sin romper la logica del dominio.
@@ -415,7 +415,7 @@ public static class ProductMapper
 
 
 /*
-Notas para estudiantes:
+
 - Por que un mapper?
   * Separa el dominio de la API. Si cambias la entidad o el DTO, solo actualizas el mapeo.
   * Centraliza transformaciones (ej. formateos, redondeos, cambios de nombre) en un solo lugar.
@@ -491,7 +491,7 @@ public sealed class ProductsController(IProductService service) : ControllerBase
 
 
 /*
-Notas para estudiantes (sin tildes):
+
 - Flujo tipico:
   Cliente -> Controller -> Service -> Repository -> DataSource (DB, memoria, etc.) -> vuelve el resultado
 - Por que usar DTO y ToDto():

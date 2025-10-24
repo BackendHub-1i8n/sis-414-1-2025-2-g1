@@ -18,11 +18,13 @@ public static class ProductMapper
 
   public static Product ToEntity(this ProductCreateDto dto)
       => new Product { Name = dto.Name, Price = dto.Price };
+
+  public static ProductResponseDto ToResponseDto(Product p)
+=> new(p.Id, p.Name, p.Price, p.CreatedAt);
 }
 
 
 /*
-Notas para estudiantes:
 - Por que un mapper?
   * Separa el dominio de la API. Si cambias la entidad o el DTO, solo actualizas el mapeo.
   * Centraliza transformaciones (ej. formateos, redondeos, cambios de nombre) en un solo lugar.

@@ -9,55 +9,44 @@ namespace Backend.WebApi.Interfaces.Rest.Controller; // Namespace: agrupa contro
 [Route("api/[controller]")] //: ruta base; [controller] se reemplaza por el nombre "Products" del controlador
 public sealed class ProductsController(IProductService service) : ControllerBase
 {
-  // Constructor primario: ASP.NET Core inyecta IProductService (DI). sealed evita herencia del controlador.
 
-  // [HttpGet]: responde a GET /api/products
-  // ActionResult<IEnumerable<ProductDto>>: respuesta HTTP que envuelve una coleccion de ProductDto
-  // CancellationToken ct: permite cancelar la peticion si el cliente corta la conexion
-  [HttpGet]
-  public async Task<ActionResult<IEnumerable<ProductDto>>> GetAll(CancellationToken ct)
-  {
-    var items = await service.GetAllAsync(ct);   // pide al servicio todos los productos (logica de negocio)
-    return Ok(items.Select(x => x.ToDto()));     // 200 OK con la lista mapeada a DTOs (no exponemos entidades)
-  }
-
-  // [HttpGet("{id:guid}")]: responde a GET /api/products/{id} donde {id} debe ser un Guid valido
-  // ActionResult<ProductDto>: devuelve un unico DTO o NotFound si no existe
-  [HttpGet("{id:guid}")]
-  public async Task<ActionResult<ProductDto>> GetById(Guid id, CancellationToken ct)
-  {
-    var item = await service.GetByIdAsync(id, ct); // busca por Id en la capa de servicio
-    return item is null
-        ? NotFound()           // 404 si no se encontro
-        : Ok(item.ToDto());    // 200 OK con el DTO si existe
-  }
-
-
-
+  // POST api/products  → insertar
   [HttpPost]
-  public async Task<ActionResult<ProductDto>> Create([FromBody] ProductCreateDto body, CancellationToken ct)
+  public async Task<ActionResult<ProductResponseDto>> Create([FromBody] ProductCreateDto dto, CancellationToken ct)
   {
-    // [ApiController] valida DataAnnotations y devuelve 400 si es invalido
-    var created = await service.CreateAsync(body.ToEntity(), ct);
-    var dto = created.ToDto();
-
-    // CreatedAtAction genera cabecera Location apuntando a GET by id
-    return CreatedAtAction(nameof(GetById), new { id = dto.Id }, dto);
+    var product = await service.CreateAsync(dto.Name, dto.Price, ct);
+    var resp = ProductMapper.ToDto(product);
+    return CreatedAtAction(nameof(GetById), new { id = resp.Id }, resp);
   }
 
-  // DELETE /api/products/{id}
-  // si existe elimina y devuelve 204, si no existe devuelve 404
-  [HttpDelete("{id:guid}")]
-  public async Task<IActionResult> Delete(Guid id, CancellationToken ct)
+  // GET api/products → listar todo
+  [HttpGet]
+  public async Task<ActionResult<IEnumerable<ProductResponseDto>>> GetAll(CancellationToken ct)
   {
-    var removed = await service.DeleteAsync(id, ct);
-    return removed ? NoContent() : NotFound();
+    var items = await service.ListAsync(ct);
+    return Ok(items.Select(ProductMapper.ToDto));
+  }
+
+  // GET api/products/{id} → listar uno
+  [HttpGet("{id:guid}")]
+  public async Task<ActionResult<ProductResponseDto>> GetById(Guid id, CancellationToken ct)
+  {
+    var item = await service.GetAsync(id, ct);
+    if (item is null) return NotFound();
+    return Ok(ProductMapper.ToDto(item));
+  }
+
+  // DELETE api/products/{id} → eliminar uno
+  [HttpDelete("{id:guid}")]
+  public async Task<ActionResult> Delete(Guid id, CancellationToken ct)
+  {
+    var ok = await service.DeleteAsync(id, ct);
+    return ok ? NoContent() : NotFound();
   }
 }
 
 
 /*
-Notas para estudiantes (sin tildes):
 - Flujo tipico:
   Cliente -> Controller -> Service -> Repository -> DataSource (DB, memoria, etc.) -> vuelve el resultado
 - Por que usar DTO y ToDto():

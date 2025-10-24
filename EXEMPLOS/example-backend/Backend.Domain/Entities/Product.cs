@@ -24,11 +24,16 @@ public class Product
   // - decimal: recomendado para dinero por su precision (evita errores de redondeo de float/double)
   // - no se establece valor por defecto: 0 por defecto si no lo asignas, pero lo normal es asignarlo al crear
   public decimal Price { get; set; }
+
+  // CreatedAt: fecha de creacion del producto en UTC
+  // - DateTime: marca temporal
+  // - UtcNow: usar UTC evita problemas entre zonas horarias
+  // - Puedes complementar con default en BD (ej: now()) para redundancia
+  public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }
 
 
 /*
-Notas utiles para estudiantes:
 - Donde colocar este archivo:
   Backend.Domain/
     Entities/
