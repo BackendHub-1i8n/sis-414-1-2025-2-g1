@@ -19,4 +19,13 @@ public class InMemoryProductRepository : IProductRepository // como se hace el r
     {
         return Task.FromResult<IReadOnlyList<Product>>(_items);
     }
+
+    public Task<Product> CreateBladeFigueroaProductAsync(Product product, CancellationToken ct = default)
+    {
+        var newProductBlade = product.Id == Guid.Empty
+        ? new Product { Id = Guid.NewGuid(), Name = product.Name, Price = product.Price }
+        : product;
+        _items.Add(newProductBlade);
+        return Task.FromResult(newProductBlade);
+    }
 }

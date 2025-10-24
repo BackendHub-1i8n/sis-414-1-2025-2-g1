@@ -14,4 +14,10 @@ public sealed class ProductService(IProductRepository repositotyProduct) : IProd
     {
         return repositotyProduct.GetAllAsyncBlade(ct);
     }
+
+    public Task<Product> CreateServiceBladeProductAsync(Product product, CancellationToken ct = default)
+    {
+        return repositotyProduct.CreateBladeFigueroaProductAsync(product, ct);
+    }
+
 }
