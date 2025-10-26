@@ -27,4 +27,11 @@ public sealed class ProductService(IProductRepository repositoryProduct) : IProd
         await repositoryProduct.SaveChangesProductAsync(ct);
         return newProduct;
     }
+
+    public Task<IReadOnlyList<Product>> ListAllProducts(CancellationToken ct = default) => repositoryProduct.GetAllProducsAsync(ct);
+
+    public Task<Product?> GetByIdProductAsync(Guid id, CancellationToken ct = default)
+    {
+        return repositoryProduct.GetByIdProductAsync(id, ct);
+    }
 }
