@@ -1,6 +1,7 @@
 ﻿namespace Backend.Domain.Services;
 
 using Backend.Domain.Repositories;
+using Backend.Domain.Common;
 using Backend.Domain.Entities;
 using Backend.Domain.Services.Interfaces;
 using System.Threading.Tasks;
@@ -30,8 +31,41 @@ public sealed class ProductService(IProductRepository repositoryProduct) : IProd
 
     public Task<IReadOnlyList<Product>> ListAllProducts(CancellationToken ct = default) => repositoryProduct.GetAllProducsAsync(ct);
 
-    public Task<Product?> GetByIdProductAsync(Guid id, CancellationToken ct = default)
+    public async Task<Product?> GetByIdProductAsync(Guid id, CancellationToken ct = default)
     {
-        return repositoryProduct.GetByIdProductAsync(id, ct);
+        var getProduct = await repositoryProduct.GetByIdProductAsync(id, ct);
+        if (getProduct is null) throw new NotFoundException("El producto no existe");
+        return getProduct;
+    }
+
+    public async Task<Product> UpdateCompleteProductAsync(Guid id, string name, decimal price, CancellationToken ct = default)
+    {
+        var getProduct = await repositoryProduct.GetByIdProductAsync(id, ct);
+        if (getProduct is null) throw new NotFoundException("El producto no existe");
+        getProduct.Name = name;
+        getProduct.Price = price;
+        getProduct.UpdatedAt = DateTime.UtcNow;
+        await repositoryProduct.UpdateCompleteProductAsync(getProduct, ct);
+        return getProduct;
+    }
+
+    public async Task<Product> UpdatePriceProductAsync(Guid id, decimal price, CancellationToken ct = default)
+    {
+        var getProduct = await repositoryProduct.GetByIdProductAsync(id, ct);
+        if (getProduct is null) throw new NotFoundException("El producto no existe");
+        getProduct.Price = price;
+        getProduct.UpdatedAt = DateTime.UtcNow;
+        await repositoryProduct.UpdatePriceProductAsync(getProduct, ct);
+        return getProduct;
+
+    }
+
+    public async Task<Product> DeleteProductLogicAsync(Guid id, CancellationToken ct = default)
+    {
+        var getProduct = await repositoryProduct.GetByIdProductAsync(id, ct);
+        if (getProduct is null) throw new NotFoundException("El producto no existe");
+        getProduct.Active = false;
+        await repositoryProduct.DeleteProductAsync(getProduct, ct);
+        return getProduct;
     }
 }
