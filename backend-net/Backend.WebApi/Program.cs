@@ -3,12 +3,20 @@ using Backend.Domain.Services;
 using Backend.Domain.Services.Interfaces;
 using Backend.Domain.Repositories;
 using Backend.Infrastructure.Persistence;
+using Backend.WebApi.Interfaces.Filters;
 using Microsoft.EntityFrameworkCore;
 
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
+builder.Services.AddControllers(opts =>
+{
+    // orden: primero validacion, luego excepciones y envoltura de resultado
+    opts.Filters.Add<ModelValidationFilter>();
+    opts.Filters.Add<GlobalExceptionFilter>();
+    opts.Filters.Add<EnvelopeResultFilter>();
+});
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
