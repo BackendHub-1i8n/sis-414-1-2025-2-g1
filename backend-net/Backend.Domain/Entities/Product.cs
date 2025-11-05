@@ -8,4 +8,12 @@ public class Product
     public bool Active { get; set; } = true;
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
+
+    // FK = Foreign Key => clave foranea
+    // Es el campo que guarda el Id de otra tabla para crear la relacion    public Guid CategorieId { get; set; }
+    public Guid? CategoryId { get; set; }
+    //nav => propiedad de navegacion
+    //Es la referencia al objeto relacionado, para que EF Core pueda acceder al otro lado
+
+    public Categorie? Category { get; set; }
 }

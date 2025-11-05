@@ -29,8 +29,13 @@ builder.Services.AddDbContext<AppDbContext>(opt =>
 
 
 //DI ONION
+//PRODUCTO
 builder.Services.AddScoped<IProductRepository, ProductRepositoryEf>();
 builder.Services.AddScoped<IProductService, ProductService>();
+//CATEGORIA
+builder.Services.AddScoped<ICategorieRepository, CategorieRepositoryEf>();
+builder.Services.AddScoped<ICategorieService, CategorieService>();
+
 //builder.Services.AddSingleton<IProductRepository, InMemoryProductRepository>();
 
 
