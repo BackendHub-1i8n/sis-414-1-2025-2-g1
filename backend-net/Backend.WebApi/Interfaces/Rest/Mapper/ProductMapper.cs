@@ -16,7 +16,7 @@ public static class ProductMapper
 
     public static ProductResponseDto Tranformar_a_responseDto(Product p)
     {
-        return new(p.Id, p.Name, p.Price, p.Active, p.CreatedAt, p.UpdatedAt);
+        return new(p.Id, p.Name, p.Price, p.Active, p.CategoryId, p.CreatedAt, p.UpdatedAt);
     }
 
     public static ProductResponseUpdateDto Tranformar_a_response_update_Dto(this Product p)

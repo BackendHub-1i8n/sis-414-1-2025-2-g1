@@ -14,7 +14,11 @@ public sealed record ProductCreateDto
     string NameBlade,
 
     [Range(typeof(decimal), "0.01", "79228162514264337593543950335")]
-    decimal PriceLiger
+    decimal PriceLiger,
+
+
+    [Required]
+    Guid CategorieId
 
 );
 
@@ -23,6 +27,7 @@ public sealed record ProductResponseDto(
     string Name,
     decimal Price,
     bool Active,
+    Guid? categorieId,
     DateTime CreatedAt,
     DateTime UpdatedAt
 );

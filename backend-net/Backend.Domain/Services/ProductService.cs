@@ -8,22 +8,35 @@ using System.Threading.Tasks;
 using System.Collections.Generic;
 using System.Threading;
 
-public sealed class ProductService(IProductRepository repositoryProduct) : IProductService //como se hace (servicio)
+public sealed class ProductService : IProductService //como se hace (servicio)
 {
-    public async Task<Product> CreateProductServiceAsync(string name, decimal price, CancellationToken ct = default)
+    private readonly IProductRepository repositoryProduct;
+    private readonly ICategorieRepository categorieRepository;
+
+    public ProductService(IProductRepository repositoryProduct, ICategorieRepository categorieRepository)
     {
-        if (string.IsNullOrWhiteSpace(name))
+        this.repositoryProduct = repositoryProduct;
+        this.categorieRepository = categorieRepository;
+    }
+    public async Task<Product> CreateProductServiceAsync(string name, decimal price, Guid categorieId, CancellationToken ct = default)
+    {
+        var checkExistCategorie = await categorieRepository.CheckExistCategorieById(categorieId);
+        if (!checkExistCategorie)
         {
-            throw new ArgumentException("Name is Null or exist white space, is required");
+            throw new ArgumentException("Categoria no existe", nameof(categorieId));
         }
-        if (price < 0)
-        {
-            throw new ArgumentException("Price gte >= 0");
-        }
+        // if (string.IsNullOrWhiteSpace(name))
+        // {
+        //     throw new ArgumentException("Name is Null or exist white space, is required");
+        // }
+        // if (price < 0)
+        // {
+        //     throw new ArgumentException("Price gte >= 0");
+        // }
 
         Console.WriteLine(name);
         Console.WriteLine(price);
-        var newProduct = new Product { Name = name.Trim(), Price = price };
+        var newProduct = new Product { Name = name.Trim(), Price = price, CategoryId = categorieId };
         await repositoryProduct.CreateProductAsync(newProduct, ct);
         await repositoryProduct.SaveChangesProductAsync(ct);
         return newProduct;

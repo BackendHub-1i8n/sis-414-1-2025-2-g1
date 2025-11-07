@@ -24,4 +24,9 @@ public class CategorieRepositoryEf : ICategorieRepository
         await database.AddAsync(categorie, ct);
         return categorie;
     }
+
+    public Task<bool> CheckExistCategorieById(Guid categorieId, CancellationToken ct = default)
+    {
+        return database.Categories.AnyAsync(c => c.Id == categorieId, ct);
+    }
 }

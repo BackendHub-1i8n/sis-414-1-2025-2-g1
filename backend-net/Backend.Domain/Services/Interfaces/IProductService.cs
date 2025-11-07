@@ -3,7 +3,7 @@
 using Backend.Domain.Entities;
 public interface IProductService// que hace servicio
 {
-    Task<Product> CreateProductServiceAsync(string name, decimal price, CancellationToken ct = default);
+    Task<Product> CreateProductServiceAsync(string name, decimal price, Guid categorieId, CancellationToken ct = default);
 
     Task<IReadOnlyList<Product>> ListAllProducts(CancellationToken ct = default);
 

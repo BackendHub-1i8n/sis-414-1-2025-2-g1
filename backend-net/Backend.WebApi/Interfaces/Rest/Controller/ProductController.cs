@@ -13,13 +13,23 @@ using Backend.Domain.Common;
 public class ProductController(IProductService service) : ControllerBase
 {
     [HttpPost("crear-producto")]
-    public async Task<ProductResponseDto> CreateProduct([FromBody] ProductCreateDto prodDto, CancellationToken ct)
+    public async Task<ActionResult<ProductResponseDto>> CreateProduct([FromBody] ProductCreateDto prodDto, CancellationToken ct)
     {
-        Console.WriteLine(prodDto.NameBlade);
-        Console.WriteLine(prodDto.PriceLiger);
-        var newProduct = await service.CreateProductServiceAsync(prodDto.NameBlade, prodDto.PriceLiger, ct);
-        var resp = ProductMapper.Tranformar_a_responseDto(newProduct);
-        return resp;
+        try
+        {
+            var newProduct = await service.CreateProductServiceAsync(prodDto.NameBlade, prodDto.PriceLiger, prodDto.CategorieId, ct);
+            var resp = ProductMapper.Tranformar_a_responseDto(newProduct);
+            return resp;
+        }
+        catch (NotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
+        }
+        catch (ArgumentException ex)
+        {
+            return ValidationProblem(detail: ex.Message);
+        }
+
     }
 
     [HttpGet("listar-productos")]
