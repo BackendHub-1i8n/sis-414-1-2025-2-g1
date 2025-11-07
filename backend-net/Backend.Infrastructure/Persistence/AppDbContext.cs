@@ -9,11 +9,30 @@ public class AppDbContext : DbContext
 
     //TABLA PRODUCTO
     public DbSet<Product> Products => Set<Product>();
-    // TABLA CATEGORIA
 
+    // TABLA CATEGORIA
     public DbSet<Categorie> Categories => Set<Categorie>();
+
+    // TABLA USER
+    public DbSet<User> Users => Set<User>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+
+        modelBuilder.Entity<User>(b =>
+        {
+            b.ToTable("users");
+            b.HasKey(u => u.Id);
+            b.Property(u => u.Id).HasColumnName("id");
+            b.Property(u => u.Name).HasColumnName("name").IsRequired().HasMaxLength(150);
+            b.Property(u => u.Email).HasColumnName("email").IsRequired().HasMaxLength(200);
+            b.Property(u => u.Password).HasColumnName("password").IsRequired().HasMaxLength(200);
+            b.Property(u => u.Active).HasColumnName("active").HasDefaultValue(true);
+            b.Property(u => u.UpdateAt).HasColumnName("updated_at").HasDefaultValueSql("now()");
+            b.Property(u => u.CreatedAt).HasColumnName("created_at").HasDefaultValueSql("now()");
+            b.HasIndex(u => u.Email).IsUnique();
+        });
+
         modelBuilder.Entity<Product>(b =>
         {
             b.ToTable("products");

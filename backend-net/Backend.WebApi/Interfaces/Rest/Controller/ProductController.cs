@@ -39,6 +39,22 @@ public class ProductController(IProductService service) : ControllerBase
         return Ok(producs.Select(ProductMapper.Tranformar_a_responseDto));
     }
 
+    /// <summary>
+    /// Obtiene un producto por su identificador
+    /// </summary>
+    /// <remarks>
+    /// Devuelve el detalle del producto si existe.
+    /// Requiere un token JWT valido (Header: Authorization: Bearer {token}).
+    /// </remarks>
+    /// <param name="id">Identificador del producto (Guid)</param>
+    /// <response code="200">Producto encontrado</response>
+    /// <response code="401">No autorizado (sin token o token invalido)</response>
+    /// <response code="404">No encontrado</response>
+
+    [Produces("application/json")]
+    [ProducesResponseType(typeof(ProductResponseDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [HttpGet("recuperar-producto-id/{aqui_debe_el_id:guid}")]
     public async Task<ActionResult<ProductResponseDto>> GetByIdProduct(Guid aqui_debe_el_id, CancellationToken ct)
     {
