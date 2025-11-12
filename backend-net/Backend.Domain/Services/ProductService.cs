@@ -10,11 +10,13 @@ using System.Threading;
 
 public sealed class ProductService : IProductService //como se hace (servicio)
 {
+    private readonly ICurrentUser currentUser;
     private readonly IProductRepository repositoryProduct;
     private readonly ICategorieRepository categorieRepository;
 
-    public ProductService(IProductRepository repositoryProduct, ICategorieRepository categorieRepository)
+    public ProductService(ICurrentUser currentUser, IProductRepository repositoryProduct, ICategorieRepository categorieRepository)
     {
+        this.currentUser = currentUser;
         this.repositoryProduct = repositoryProduct;
         this.categorieRepository = categorieRepository;
     }
@@ -36,7 +38,8 @@ public sealed class ProductService : IProductService //como se hace (servicio)
 
         Console.WriteLine(name);
         Console.WriteLine(price);
-        var newProduct = new Product { Name = name.Trim(), Price = price, CategoryId = categorieId };
+        Console.WriteLine(currentUser.UserId);
+        var newProduct = new Product { Name = name.Trim(), Price = price, CategoryId = categorieId, UserId = Guid.Parse(currentUser.UserId!) };
         await repositoryProduct.CreateProductAsync(newProduct, ct);
         await repositoryProduct.SaveChangesProductAsync(ct);
         return newProduct;

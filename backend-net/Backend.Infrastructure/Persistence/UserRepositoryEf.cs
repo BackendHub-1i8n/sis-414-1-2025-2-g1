@@ -23,8 +23,8 @@ public class UserRepositoryEf : IUserRepository
         return await database.Users.AnyAsync(user => user.Email == email.ToLower(), ct);
     }
 
-    public Task<User?> FindUserByEmailAsync(string email, CancellationToken ct = default)
+    public async Task<User?> FindUserByEmailAsync(string email, CancellationToken ct = default)
     {
-        throw new NotImplementedException();
+        return await database.Users.AsNoTracking().FirstOrDefaultAsync(user => user.Email == email && user.Active, ct);
     }
 }

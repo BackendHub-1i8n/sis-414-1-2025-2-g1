@@ -13,4 +13,5 @@ public class Categorie
 
     // navegacion inversa: una categoria tiene muchos productos
     public ICollection<Product> Products { get; set; } = new List<Product>();
+    public Guid UserId { get; }
 }

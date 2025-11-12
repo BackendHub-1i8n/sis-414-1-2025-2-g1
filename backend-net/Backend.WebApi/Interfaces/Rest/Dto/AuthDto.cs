@@ -3,7 +3,7 @@
 namespace Backend.WebApi.Interfaces.Rest.Dto;
 
 public sealed record UserResponseDto(Guid UserId, string Name, string Email);
-public sealed record AuthResponse(string Token, string UserId, string Name, string Email);
+public sealed record AuthResponseDto(string Token, string UserId, string Name, string Email);
 public sealed record RegisterUserDto(
     [Required, MinLength(1)]
     string Name,
@@ -12,5 +12,5 @@ public sealed record RegisterUserDto(
     [Required, MinLength(8,ErrorMessage="El password debe tener minimo 8 caracteres")]
     string Password
 );
-public sealed record LoginRequest(string Email, string Password);
+public sealed record LoginRequestDto(string Email, string Password);
 

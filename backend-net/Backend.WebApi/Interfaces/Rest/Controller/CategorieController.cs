@@ -7,12 +7,14 @@ using Backend.WebApi.Interfaces.Rest.Mapper;
 using Backend.Domain.Services.Interfaces;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Backend.Domain.Common;
+using Microsoft.AspNetCore.Authorization;
 
 [ApiController]
 [Route("api/[controller]")]
 public class CategorieController(ICategorieService categorieService) : ControllerBase
 {
     [HttpPost("crear-categoria")]
+    [Authorize]
     public async Task<CategorieResponseDto> CreateCategorie([FromBody] CategorieCreateDto categorieCreateDto, CancellationToken ct = default)
     {
         var newCategorie = await categorieService.CreateCategorieServiceAsync(categorieCreateDto.name, categorieCreateDto.description, ct);

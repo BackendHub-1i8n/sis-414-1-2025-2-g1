@@ -41,6 +41,7 @@ public class AppDbContext : DbContext
             b.Property(p => p.Name).HasColumnName("name").IsRequired().HasMaxLength(200);
             b.Property(p => p.Price).HasColumnName("price").HasPrecision(18, 2);
             b.Property(p => p.Active).HasColumnName("active").HasDefaultValue(true);
+            b.Property(u => u.UserId).HasColumnName("user_id");
             b.Property(p => p.CreatedAt).HasColumnName("created_at").HasDefaultValueSql("now()");
             b.Property(p => p.UpdatedAt).HasColumnName("updated_at").HasDefaultValueSql("now()");
             b.HasIndex(p => p.Name);
@@ -61,6 +62,7 @@ public class AppDbContext : DbContext
             b.Property(p => p.Id).HasColumnName("id");
             b.Property(p => p.Name).HasColumnName("name").IsRequired().HasMaxLength(200);
             b.Property(p => p.Description).HasColumnName("description").HasMaxLength(300);
+            b.Property(u => u.UserId).HasColumnName("user_id");
             b.Property(p => p.CreatedAt).HasColumnName("created_at").HasDefaultValueSql("now()");
             b.Property(p => p.UpdatedAt).HasColumnName("updated_at").HasDefaultValueSql("now()");
             b.HasIndex(p => p.Name);

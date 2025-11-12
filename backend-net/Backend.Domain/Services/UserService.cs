@@ -18,14 +18,26 @@ public class UserService(IUserRepository userRepository, IPasswordHasher passwor
         return newUser;
     }
 
-    public Task<User?> FindByEmailAsync(string email, CancellationToken ct = default)
+    public async Task<User?> FindByEmailAsync(string email, CancellationToken ct = default)
     {
-        throw new NotImplementedException();
+        var getUser = await userRepository.FindUserByEmailAsync(email, ct);
+        return getUser;
     }
 
-    public Task<User> LoginAsync(string email, string password, CancellationToken ct = default)
+
+    public async Task<User> LoginAsync(string email, string password, CancellationToken ct = default)
     {
-        throw new NotImplementedException();
+        // var user = await userRepository.FindUserByEmailAsync(email, ct);
+        // if (user is null)
+        // {
+        //     throw new UnauthorizedAccessException();
+        // }
+        var user = await userRepository.FindUserByEmailAsync(email, ct) ?? throw new UnauthorizedAccessException();
+        if (!passwordHasher.Verify(password, user.Password))
+        {
+            throw new UnauthorizedAccessException();
+        }
+        return user;
     }
 
 

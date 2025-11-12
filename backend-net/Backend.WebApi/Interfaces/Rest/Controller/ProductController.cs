@@ -7,12 +7,14 @@ using Backend.WebApi.Interfaces.Rest.Mapper;
 using Backend.Domain.Services.Interfaces;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Backend.Domain.Common;
+using Microsoft.AspNetCore.Authorization;
 
 [ApiController]
 [Route("api/[controller]")]
 public class ProductController(IProductService service) : ControllerBase
 {
     [HttpPost("crear-producto")]
+    [Authorize]
     public async Task<ActionResult<ProductResponseDto>> CreateProduct([FromBody] ProductCreateDto prodDto, CancellationToken ct)
     {
         try
@@ -33,6 +35,7 @@ public class ProductController(IProductService service) : ControllerBase
     }
 
     [HttpGet("listar-productos")]
+    [Authorize]
     public async Task<ActionResult<IEnumerable<ProductResponseDto>>> GetAllProducts(CancellationToken ct)
     {
         var producs = await service.ListAllProducts(ct);
@@ -56,6 +59,7 @@ public class ProductController(IProductService service) : ControllerBase
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [HttpGet("recuperar-producto-id/{aqui_debe_el_id:guid}")]
+    [Authorize]
     public async Task<ActionResult<ProductResponseDto>> GetByIdProduct(Guid aqui_debe_el_id, CancellationToken ct)
     {
         try
@@ -75,6 +79,7 @@ public class ProductController(IProductService service) : ControllerBase
     }
 
     [HttpPut("actualizar-producto-por-id/{productId:guid}")]
+    [Authorize]
     public async Task<ActionResult<ProductResponseUpdateDto>> UpdateProductComplete(Guid productId, [FromBody] ProductUpdateDto productUpdate, CancellationToken ct)
     {
         try
@@ -93,6 +98,7 @@ public class ProductController(IProductService service) : ControllerBase
     }
 
     [HttpPatch("actualizar-precio-producto-id/{productId:guid}")]
+    [Authorize]
     public async Task<ActionResult<ProductResponseUpdateDto>> UpdateProductPrice(Guid productId, [FromBody] ProductUpdatePriceDto productPrice, CancellationToken ct)
     {
         try
@@ -111,6 +117,7 @@ public class ProductController(IProductService service) : ControllerBase
     }
 
     [HttpDelete("eliminar-producto-id/{productId:guid}")]
+    [Authorize]
     public async Task<ActionResult<ProductResponseDto>> DeleteProductId(Guid productId, CancellationToken ct)
     {
         try

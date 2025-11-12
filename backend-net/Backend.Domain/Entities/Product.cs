@@ -16,4 +16,6 @@ public class Product
     //Es la referencia al objeto relacionado, para que EF Core pueda acceder al otro lado
 
     public Categorie? Category { get; set; }
+
+    public Guid UserId { get; set; }
 }
