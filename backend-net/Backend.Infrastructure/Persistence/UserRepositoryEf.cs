@@ -27,4 +27,29 @@ public class UserRepositoryEf : IUserRepository
     {
         return await database.Users.AsNoTracking().FirstOrDefaultAsync(user => user.Email == email && user.Active, ct);
     }
+
+    public async Task<User?> GetByEmailWithRolesAsync(string email, CancellationToken ct)
+    {
+        return await database.Users
+            .Include(u => u.UserRoles)
+                .ThenInclude(ur => ur.Role)
+                    .ThenInclude(r => r.RolePermissions)
+                        .ThenInclude(rp => rp.Permission)
+            .SingleOrDefaultAsync(u => u.Email == email, ct);
+    }
+
+    public async Task<User?> GetByIdWithRolesAsync(Guid id, CancellationToken ct)
+    {
+        return await database.Users
+       .Include(u => u.UserRoles)
+           .ThenInclude(ur => ur.Role)
+               .ThenInclude(r => r.RolePermissions)
+                   .ThenInclude(rp => rp.Permission)
+       .SingleOrDefaultAsync(u => u.Id == id, ct);
+    }
+
+    public Task SaveChangesAsync(CancellationToken ct)
+    {
+        return database.SaveChangesAsync(ct);
+    }
 }

@@ -16,4 +16,7 @@ public class User
         Email = email;
         this.Password = password;
     }
+
+    public ICollection<UserRole> UserRoles { get; set; } = new List<UserRole>();
+
 }

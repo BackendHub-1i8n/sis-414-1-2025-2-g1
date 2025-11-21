@@ -16,6 +16,11 @@ public class AppDbContext : DbContext
     // TABLA USER
     public DbSet<User> Users => Set<User>();
 
+    // ROLES Y PERMISOS
+    public DbSet<Role> Roles => Set<Role>();
+    public DbSet<Permission> Permissions => Set<Permission>();
+    public DbSet<UserRole> UserRoles => Set<UserRole>();
+    public DbSet<RolePermission> RolePermissions => Set<RolePermission>();
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
 
@@ -54,7 +59,6 @@ public class AppDbContext : DbContext
              .OnDelete(DeleteBehavior.Restrict);
         });
 
-
         modelBuilder.Entity<Categorie>(b =>
         {
             b.ToTable("categories");
@@ -66,6 +70,69 @@ public class AppDbContext : DbContext
             b.Property(p => p.CreatedAt).HasColumnName("created_at").HasDefaultValueSql("now()");
             b.Property(p => p.UpdatedAt).HasColumnName("updated_at").HasDefaultValueSql("now()");
             b.HasIndex(p => p.Name);
+        });
+
+
+        ConfigureUser(modelBuilder);
+        ConfigureRoles(modelBuilder);
+    }
+
+        private static void ConfigureUser(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<User>(entity =>
+        {
+            entity.ToTable("users");
+            entity.HasKey(x => x.Id);
+            entity.HasIndex(x => x.Email).IsUnique();
+        });
+    }
+
+    private static void ConfigureRoles(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Role>(entity =>
+        {
+            entity.ToTable("roles");
+            entity.HasKey(x => x.Id);
+            entity.HasIndex(x => x.Name).IsUnique();
+        });
+
+        modelBuilder.Entity<Permission>(entity =>
+        {
+            entity.ToTable("permissions");
+            entity.HasKey(x => x.Id);
+            entity.HasIndex(x => x.Code).IsUnique();
+        });
+
+        modelBuilder.Entity<UserRole>(entity =>
+        {
+            entity.ToTable("user_roles");
+            entity.HasKey(ur => new { ur.UserId, ur.RoleId });
+
+            entity
+                .HasOne(ur => ur.User)
+                .WithMany(u => u.UserRoles)
+                .HasForeignKey(ur => ur.UserId);
+
+            entity
+                .HasOne(ur => ur.Role)
+                .WithMany(r => r.UserRoles)
+                .HasForeignKey(ur => ur.RoleId);
+        });
+
+        modelBuilder.Entity<RolePermission>(entity =>
+        {
+            entity.ToTable("role_permissions");
+            entity.HasKey(rp => new { rp.RoleId, rp.PermissionId });
+
+            entity
+                .HasOne(rp => rp.Role)
+                .WithMany(r => r.RolePermissions)
+                .HasForeignKey(rp => rp.RoleId);
+
+            entity
+                .HasOne(rp => rp.Permission)
+                .WithMany(p => p.RolePermissions)
+                .HasForeignKey(rp => rp.PermissionId);
         });
     }
 }

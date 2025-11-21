@@ -26,9 +26,31 @@ public sealed class JwtTokenService(IOptions<JwtOptions> options) : IJwtTokenSer
         {
             new(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
             new(JwtRegisteredClaimNames.Email, user.Email),
-            new("name", user.Name)
+            new("name", user.Name),
         };
 
+        //////
+        // roles
+        Console.WriteLine("ROLES DEL USUARIO");
+        foreach (var ur in user.UserRoles)
+        {
+            claims.Add(new Claim("Role", ur.Role.Name));
+        }
+        // permisos que vienen en los roles
+        var permissions = user.UserRoles
+            .SelectMany(ur => ur.Role.RolePermissions)
+            .Select(rp => rp.Permission.Code)
+            .Distinct();
+
+        Console.WriteLine("ASIGNAR PERMISOS AL TOKEN");
+        foreach (var perm in permissions)
+        {
+            Console.WriteLine(perm);
+            claims.Add(new Claim("permission", perm));
+        }
+        //////
+        /// 
+        /// 
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_opt.Secret));
         var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 

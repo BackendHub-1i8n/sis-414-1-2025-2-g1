@@ -11,6 +11,11 @@ using Backend.Infrastructure.Security;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using Microsoft.AspNetCore.Authorization;
+using Backend.Infrastructure.Services;
+using Backend.Infrastructure.Repositories;
+using Backend.WebApi.Security;
+using Backend.Infrastructure.Configuration;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -26,7 +31,7 @@ builder.Services.AddControllers(opts =>
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
-    c.SwaggerDoc("v1", new() { Title = "Example API", Version = "v1" });
+    c.SwaggerDoc("v1", new() { Title = "Nombre de mi proyecto", Version = "v1" });
     c.AddSecurityDefinition("Bearer", new()
     {
         Name = "Authorization",
@@ -43,6 +48,7 @@ builder.Services.AddSwaggerGen(c =>
             Array.Empty<string>()
         }
     });
+    c.EnableAnnotations();
 });
 
 
@@ -74,6 +80,16 @@ builder.Services.AddScoped<ICurrentUser, CurrentUser>();
 //TOKEN
 builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
 builder.Services.AddScoped<IPasswordHasher, BCryptPasswordHasher>();
+//ROLES Y PERMISOS
+builder.Services.AddScoped<IRolePermissionService, RolePermissionService>();
+builder.Services.AddScoped<IRolePermissionRepository, RolePermissionRepositoryEf>();
+builder.Services.AddSingleton<IAuthorizationMiddlewareResultHandler, ApiAuthorizationResultHandler>();
+
+builder.Services.Configure<AppInfoOptions>(
+    builder.Configuration.GetSection(AppInfoOptions.SectionName));
+
+builder.Services.Configure<AdminSeedOptions>(
+    builder.Configuration.GetSection(AdminSeedOptions.SectionName));
 
 // Auth
 var jwtSection = builder.Configuration.GetSection("Jwt").Get<JwtOptions>()!;
@@ -98,6 +114,7 @@ builder.Services
 
 
 builder.Services.AddAuthorization();
+builder.Services.AddPermissionAuthorization();
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 var app = builder.Build();
@@ -108,5 +125,12 @@ app.UseSwaggerUI();
 app.UseAuthentication(); // antes de Authorization
 app.UseAuthorization();
 app.MapControllers();
+
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    await AppDbSeeder.SeedAdminAsync(services);
+}
+
 
 app.Run();
