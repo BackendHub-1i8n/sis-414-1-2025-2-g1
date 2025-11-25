@@ -32,6 +32,10 @@ const menu: PropsLinks[] = [
 ];
 
 export default function Header() {
+  const goLoginUrl = () => {
+     window.location.href = "/auth/login";
+  };
+
   return (
     <Box sx={navStyle}>
       <Logo />
@@ -58,7 +62,11 @@ export default function Header() {
       <Box>
         <Button aloneIcon Icon={SearchOutlined} transparent={true} />
         <Button aloneIcon Icon={ShoppingBagOutlined} transparent />
-        <Button text="Contact" Icon={PhoneOutlined} />
+        <Button
+          text="Inicio de Sesion"
+          Icon={PhoneOutlined}
+          onClick={goLoginUrl}
+        />
       </Box>
     </Box>
   );

@@ -1,85 +1,56 @@
-// import type { APIRoute } from 'astro'
-// import { supabase } from '@/lib/supabase'
-
-// export const POST: APIRoute = async ({ request, cookies, redirect }) => {
-//   const formData = await request.formData()
-//   const email = formData.get('email')?.toString()
-//   const password = formData.get('password')?.toString()
-
-//   if (!email || !password) {
-//     return new Response('Email and password are required', { status: 400 })
-//   }
-
-//   const { data, error } = await supabase.auth.signInWithPassword({
-//     email,
-//     password,
-//   })
-
-//   if (error) {
-//     return new Response(error.message, { status: 500 })
-//   }
-
-//   const { access_token, refresh_token } = data.session
-//   cookies.set('sb-access-token', access_token, {
-//     path: '/',
-//   })
-//   cookies.set('sb-refresh-token', refresh_token, {
-//     path: '/',
-//   })
-//   return redirect('/dashboard')
-// }
-
+import { instanceBackendNet } from "@/lib/config";
+import type { IReponseApi } from "@/lib/interfaces/api.interface";
 import type { APIRoute } from "astro";
-import { supabase } from "../../../lib/supabase";
-import type { Provider } from "@supabase/supabase-js";
 
-export const POST: APIRoute = async ({ request, cookies, redirect }) => {
-  const formData = await request.formData();
-  const email = formData.get("email")?.toString();
-  const password = formData.get("password")?.toString();
-  const provider = formData.get("provider")?.toString();
+export const POST: APIRoute = async ({ request, cookies }) => {
+  try {
+    const { email, password } = await request.json();
+    console.log(email);
+    console.log(password);
+    const dataResp = (await instanceBackendNet.post("/auth/inicio-sesion", {
+      email,
+      password,
+    })) as IReponseApi;
+    console.log("Respuesta del backend .NET:");
+    console.log(dataResp);
+    console.log("Respuesta del backend .NET:");
+    const data = dataResp as {
+      result: {
+        token: string;
+        userId: string;
+        name: string;
+        email: string;
+      };
+    };
 
-  const validProviders = ["google", "github", "discord"];
-
-  console.log(provider);
-
-  if (provider && validProviders.includes(provider)) {
-    const { data, error } = await supabase.auth.signInWithOAuth({
-      provider: provider as Provider,
-      options: {
-        redirectTo: "http://localhost:4321/api/auth/callback",
-      },
-    });
-
-    if (error) {
-      return new Response(error.message, { status: 500 });
+    const accessToken = data.result?.token;
+    if (accessToken) {
+      //GUARDARMOS EL TOKEN EN UNA CLAVE O PROPIEDAD DE TIPO COOKIE QUE SE LLAME accessToken
+      cookies.set("accessToken", accessToken, {
+        path: "/",
+        httpOnly: true,
+        secure: import.meta.env.NODE_ENV === "production",
+        sameSite: "lax",
+      });
     }
 
-    return redirect(data.url);
+    // Devolvemos al frontend solo info necesaria de usuario
+    return new Response(
+      JSON.stringify({
+        user: data.result.userId,
+        name: data.result.name,
+        email: data.result.email,
+      }),
+      {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      }
+    );
+  } catch (error: any) {
+    const errorApi = error as IReponseApi;
+    console.log(errorApi);
+    return new Response(JSON.stringify({ message: errorApi.message }), {
+      status: errorApi.code,
+    });
   }
-
-  if (!email || !password) {
-    return new Response("Email and password are required", { status: 400 });
-  }
-
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email,
-    password,
-  });
-
-  console.log(data);
-  console.log(error);
-
-  if (error) {
-    return new Response(error.message, { status: 500 });
-  }
-
-  const { access_token, refresh_token } = data.session;
-  cookies.set("sb-access-token", access_token, {
-    path: "/",
-  });
-  cookies.set("sb-refresh-token", refresh_token, {
-    path: "/",
-  });
-  return redirect("/dashboard");
 };

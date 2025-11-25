@@ -1,15 +1,14 @@
 ---
-import DashboardLayout from '@/layouts/DashboardLayout.astro'
+import DashboardLayout from "@/layouts/DashboardLayout.astro";
 
-const { cookies, redirect } = Astro
-const accessToken = cookies.get('sb-access-token')
-const refreshToken = cookies.get('sb-refresh-token')
+const { cookies, redirect } = Astro;
+const accessToken = cookies.get("accessToken");
 
-if (!accessToken && !refreshToken) {
-  return redirect('/login')
+if (!accessToken) {
+  return redirect("/auth/login");
 }
 ---
 
-<DashboardLayout title='Dashboard | Teams'>
-  <h1 class='pt-5 lg:pl-72'>Hello from the Dashboard projects page!</h1>
+<DashboardLayout title="Dashboard | Teams">
+  <h1 class="pt-5 lg:pl-72">Hello from the Dashboard projects page!</h1>
 </DashboardLayout>

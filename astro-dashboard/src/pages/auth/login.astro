@@ -1,17 +1,16 @@
 ---
-import Layout from '@/layouts/Layout.astro'
-import LoginForm from '@/components/LoginForm.astro'
+import Layout from "@/layouts/Layout.astro";
+import LoginForm from "@/view/login/LoginForm.astro";
 
-const { cookies, redirect } = Astro
+const { cookies, redirect } = Astro;
 
-const accessToken = cookies.get('sb-access-token')
-const refreshToken = cookies.get('sb-refresh-token')
+const accessToken = cookies.get("accessToken");
 
-if (accessToken && refreshToken) {
-  return redirect('/dashboard')
+if (accessToken) {
+  return redirect("/dashboard/dashboard");
 }
 ---
 
-<Layout title='Login'>
+<Layout title="Login">
   <LoginForm />
 </Layout>

@@ -1,5 +1,7 @@
 import { IconButton, Button as MButton } from "@mui/material";
 import SvgIcon from "@mui/material/SvgIcon";
+import type { MouseEventHandler } from "react"; //esto es para agregar eventos de click
+
 import {
   bgPrimaryButton,
   bgSecondaryButton,
@@ -9,6 +11,7 @@ import {
   btnButton,
 } from "./style";
 type SvgIconComponent = typeof SvgIcon;
+
 interface propsButton {
   text?: string;
   aloneIcon?: boolean;
@@ -18,6 +21,7 @@ interface propsButton {
   transparent?: boolean;
   shadowNormal?: boolean;
   shadowPrimary?: boolean;
+  onClick?: MouseEventHandler<HTMLButtonElement>;
 }
 
 export const Button = ({
@@ -28,6 +32,7 @@ export const Button = ({
   transparent,
   shadowNormal,
   shadowPrimary,
+  onClick,
 }: propsButton) => {
   let sxStyles = {};
   //////DETERMINAR QUE COLOR VA EL BOTON////
@@ -71,17 +76,17 @@ export const Button = ({
   }
   /////.................................////
   const ButtonIcon = (
-    <MButton variant="contained" startIcon={Icon && <Icon />} sx={sxStyles}>
+    <MButton variant="contained" startIcon={Icon && <Icon />} sx={sxStyles} onClick={onClick}> 
       {text}
     </MButton>
   );
   const ButtonAlone = (
-    <MButton variant="contained" sx={sxStyles}>
+    <MButton variant="contained" sx={sxStyles} onClick={onClick}>
       {text}
     </MButton>
   );
   return aloneIcon ? (
-    <IconButton aria-label="delete" size="large" sx={sxStyles}>
+    <IconButton aria-label="delete" size="large" sx={sxStyles} onClick={onClick}>
       {Icon && <Icon />}
     </IconButton>
   ) : Icon ? (
