@@ -1,0 +1,16 @@
+---
+import DashboardLayout from "@/layouts/DashboardLayout.astro";
+import CrearProducto from "@/view/crear-producto/crearProducto.astro";
+import Box from "@mui/material/Box";
+
+const { cookies, redirect } = Astro;
+const accessToken = cookies.get("accessToken");
+
+if (!accessToken) {
+  return redirect("/auth/login");
+}
+---
+
+<DashboardLayout title="Dashboard | Teams">
+    <CrearProducto />
+</DashboardLayout>

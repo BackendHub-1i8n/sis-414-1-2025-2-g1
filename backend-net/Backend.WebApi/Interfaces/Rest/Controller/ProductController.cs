@@ -19,7 +19,7 @@ public class ProductController(IProductService service) : ControllerBase
     {
         try
         {
-            var newProduct = await service.CreateProductServiceAsync(prodDto.NameBlade, prodDto.PriceLiger, prodDto.CategorieId, ct);
+            var newProduct = await service.CreateProductServiceAsync(prodDto.Name, prodDto.Price, prodDto.CategorieId, ct);
             var resp = ProductMapper.Tranformar_a_responseDto(newProduct);
             return resp;
         }

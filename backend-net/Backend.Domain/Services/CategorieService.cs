@@ -17,4 +17,6 @@ public class CategorieService(ICategorieRepository categorieRepository) : ICateg
         await categorieRepository.SaveCategorie(ct);
         return newCategorie;
     }
+
+    public Task<IReadOnlyList<Categorie>> ListAllCategories(CancellationToken ct = default) => categorieRepository.GetAllCategoriesAsync(ct);
 }

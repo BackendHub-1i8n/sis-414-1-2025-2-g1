@@ -11,7 +11,7 @@ public static class ProductMapper
 
     public static Product transformar_a_entidad(this ProductCreateDto p)
     {
-        return new Product { Name = p.NameBlade, Price = p.PriceLiger };
+        return new Product { Name = p.Name, Price = p.Price };
     }
 
     public static ProductResponseDto Tranformar_a_responseDto(Product p)

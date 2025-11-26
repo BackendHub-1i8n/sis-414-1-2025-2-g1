@@ -25,6 +25,11 @@ public class CategorieRepositoryEf : ICategorieRepository
         return categorie;
     }
 
+    public async Task<IReadOnlyList<Categorie>> GetAllCategoriesAsync(CancellationToken ct = default)
+    {
+        return await database.Categories.AsNoTracking().Where(p => p.Active).ToListAsync(ct);
+    }
+
     public Task<bool> CheckExistCategorieById(Guid categorieId, CancellationToken ct = default)
     {
         return database.Categories.AnyAsync(c => c.Id == categorieId, ct);

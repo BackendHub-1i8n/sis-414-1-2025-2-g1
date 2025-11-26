@@ -10,6 +10,11 @@ export const instanceBackendNet = axios.create({
 //INTERCEPTOR PARA LO QUE ENVIAMOS AL BACKEND NET
 instanceBackendNet.interceptors.request.use(
   function (config) {
+    const { token } = config.params || {};
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+
     return config;
   },
   function (error) {

@@ -1,8 +1,8 @@
 import { Icons } from '@/components/Icons'
 
 export const navigation = [
-  { name: 'Principal', href: '/dashboard', icon: Icons.Home },
-  { name: 'Crear Producto', href: '/dashboard/team', icon: Icons.Users },
+  { name: 'Principal', href: '/dashboard/dashboard', icon: Icons.Home },
+  { name: 'Crear Producto', href: '/dashboard/crear-producto/producto', icon: Icons.Users },
   { name: 'Productos', href: '/dashboard/projects', icon: Icons.Folder },
   { name: 'Crear Categoria', href: '/dashboard/calendar', icon: Icons.Calendar },
   { name: 'Categorias', href: '/dashboard/documents', icon: Icons.Document },

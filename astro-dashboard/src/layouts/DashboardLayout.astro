@@ -18,11 +18,13 @@ const { title } = Astro.props;
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
   </head>
-  <body class="dark">
+  <body>
     <DashboardStaticSidebar navigation={navigation} teams={teams} />
     <DashboardFlyoutMenu client:load path={path} />
     <div class="mx-auto max-w-[85rem] px-4 sm:px-6 lg:px-8">
-      <slot />
+      <div class="py-6 lg:pl-72 md:px-8 md:py-0">
+        <slot />
+      </div>
     </div>
     <footer class="py-6 lg:pl-72 md:px-8 md:py-0">
       <div

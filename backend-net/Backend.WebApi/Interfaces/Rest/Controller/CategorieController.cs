@@ -24,4 +24,11 @@ public class CategorieController(ICategorieService categorieService) : Controlle
         return responseDtoCategorie;
 
     }
+    [HttpGet("listar-categorias")]
+    [Authorize]
+    public async Task<ActionResult<IEnumerable<CategorieResponseDto>>> GetAllProducts(CancellationToken ct)
+    {
+        var producs = await categorieService.ListAllCategories(ct);
+        return Ok(producs.Select( CategorieMapper.entityToDto));
+    }
 }
