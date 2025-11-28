@@ -13,3 +13,26 @@ export async function createProduct(product: IProductCreate): Promise<any> {
   );
   return response as unknown;
 }
+
+export async function listProducts(): Promise<any> {
+  const response = await instanceBackendAstro.get(
+    "/api/products/list-products"
+  );
+  return response as unknown;
+}
+
+export async function getProductbyId(idproduct: string): Promise<any> {
+  const response = await instanceBackendAstro.get(`/api/products/${idproduct}`);
+  return response as unknown;
+}
+
+export async function editProductCompleteById(
+  idproduct: string,
+  { name, price }: { name: string; price: number }
+): Promise<any> {
+  const response = await instanceBackendAstro.put(
+    `/api/products/edit-producto-complete/${idproduct}`,
+    { name, price }
+  );
+  return response as unknown;
+}

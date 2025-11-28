@@ -1,0 +1,162 @@
+import {
+  editProductCompleteById,
+  getProductbyId,
+  listProducts,
+} from "@/lib/service.product";
+import {
+  Box,
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle,
+  Table as MuiTable,
+  TextField,
+} from "@mui/material";
+import {
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+} from "@mui/material";
+import React, { useEffect, useState } from "react";
+import Paper from "@mui/material/Paper";
+import type { Product } from "@/lib/interfaces/product.interface";
+
+export const Table = () => {
+  const [products, setProducts] = useState([]);
+  const [editName, setEditName] = useState("");
+  const [editPrice, setEditPrice] = useState(0);
+  const [productId, setProductId] = useState("");
+  ////////////////////////////////////////////////
+  const [openx, setOpenx] = React.useState(false);
+
+  const handleClickOpen = async (product: Product) => {
+    setOpenx(true);
+    const response = await getProductbyId(product.id);
+    setEditName(response.name);
+    setEditPrice(response.price);
+    setProductId(product.id);
+  };
+
+  const handleClose = () => {
+    setOpenx(false);
+  };
+  //////////////////////////////////////////////////
+  useEffect(() => {
+    const getListProducts = async () => {
+      const response = await listProducts();
+      console.log(response);
+      setProducts(response);
+    };
+    getListProducts();
+  }, []);
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    console.log("envio edicion");
+    const response = await editProductCompleteById(productId, {
+      name: editName,
+      price: editPrice,
+    });
+    console.log(response);
+    const getListProducts = async () => {
+      const response = await listProducts();
+      console.log(response);
+      setProducts(response);
+    };
+    getListProducts();
+    handleClose();
+  };
+
+  return (
+    <Box>
+      <TableContainer component={Paper}>
+        <MuiTable sx={{ minWidth: 650 }} aria-label="simple table">
+          <TableHead>
+            <TableRow>
+              <TableCell>ID</TableCell>
+              <TableCell align="right">Nombre</TableCell>
+              <TableCell align="right">Precio</TableCell>
+              <TableCell align="right">Activo</TableCell>
+              <TableCell align="right">Fecha Creacion</TableCell>
+              <TableCell align="right">Acciones</TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {products.map((product: Product, idx) => (
+              <TableRow
+                key={product.id}
+                sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+              >
+                <TableCell component="th" scope="row">
+                  {idx + 1}
+                </TableCell>
+                <TableCell align="right">{product.name}</TableCell>
+                <TableCell align="right">{product.price}</TableCell>
+                <TableCell align="right">{product.active}</TableCell>
+                <TableCell align="right">{product.createdAt}</TableCell>
+                <TableCell>
+                  <Button
+                    variant="outlined"
+                    size="small"
+                    onClick={() => {
+                      handleClickOpen(product);
+                    }}
+                  >
+                    Editar
+                  </Button>
+                  <Button variant="outlined" size="small">
+                    Eliminar
+                  </Button>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </MuiTable>
+      </TableContainer>
+      <Dialog open={openx} onClose={handleClose}>
+        <DialogTitle>Editar Producto</DialogTitle>
+        <DialogContent>
+          <DialogContentText>Editar producto</DialogContentText>
+          <form onSubmit={handleSubmit} id="subscription-form">
+            <TextField
+              autoFocus
+              required
+              margin="dense"
+              id="name"
+              name="name"
+              label="Nombre Prodcuto"
+              type="text"
+              fullWidth
+              value={editName}
+              onChange={(e) => setEditName(e.target.value)}
+              variant="standard"
+            />
+
+            <TextField
+              required
+              margin="dense"
+              id="price"
+              name="price"
+              label="Precio Producto"
+              type="number"
+              fullWidth
+              value={editPrice}
+              onChange={(e) => setEditPrice(Number(e.target.value))}
+              variant="standard"
+            />
+          </form>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleClose}>Cancelar</Button>
+          <Button type="submit" form="subscription-form">
+            Editar
+          </Button>
+        </DialogActions>
+      </Dialog>
+    </Box>
+  );
+};

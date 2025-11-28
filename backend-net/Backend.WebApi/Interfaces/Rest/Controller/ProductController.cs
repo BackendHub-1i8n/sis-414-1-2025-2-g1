@@ -84,7 +84,7 @@ public class ProductController(IProductService service) : ControllerBase
     {
         try
         {
-            var updateProduct = await service.UpdateCompleteProductAsync(productId, productUpdate.updateName, productUpdate.updatePrice, ct);
+            var updateProduct = await service.UpdateCompleteProductAsync(productId, productUpdate.Name, productUpdate.Price, ct);
             return Ok(updateProduct.Tranformar_a_response_update_Dto());
         }
         catch (NotFoundException ex)

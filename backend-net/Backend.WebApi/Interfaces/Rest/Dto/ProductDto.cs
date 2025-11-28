@@ -42,10 +42,10 @@ public sealed record ProductResponseUpdateDto(
 
 public sealed record ProductUpdateDto(
     [Required, MinLength(1)]
-    string updateName,
+    string Name,
 
     [Range(typeof(decimal), "0.01", "79228162514264337593543950335")]
-    decimal updatePrice
+    decimal Price
 );
 
 public sealed record ProductUpdatePriceDto(

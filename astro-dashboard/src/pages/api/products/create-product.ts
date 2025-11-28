@@ -18,10 +18,6 @@ export const POST: APIRoute = async ({ request, cookies }) => {
         },
       }
     )) as IReponseApi;
-    console.log("Respuesta del backend .NET:");
-    console.log(dataResp);
-    console.log("Respuesta del backend .NET:");
-
     return new Response(JSON.stringify({ success: "eeee" }), {
       status: 200,
       headers: { "Content-Type": "application/json" },
