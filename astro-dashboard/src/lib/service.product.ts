@@ -36,3 +36,8 @@ export async function editProductCompleteById(
   );
   return response as unknown;
 }
+
+export async function deleteProductbyId(idproduct: string): Promise<any> {
+  const response = await instanceBackendAstro.delete(`/api/products/delete-product/${idproduct}`);
+  return response as unknown;
+}

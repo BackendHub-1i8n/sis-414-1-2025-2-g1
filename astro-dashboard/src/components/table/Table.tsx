@@ -1,4 +1,5 @@
 import {
+  deleteProductbyId,
   editProductCompleteById,
   getProductbyId,
   listProducts,
@@ -6,6 +7,7 @@ import {
 import {
   Box,
   Button,
+  Chip,
   Dialog,
   DialogActions,
   DialogContent,
@@ -24,6 +26,7 @@ import {
 import React, { useEffect, useState } from "react";
 import Paper from "@mui/material/Paper";
 import type { Product } from "@/lib/interfaces/product.interface";
+import moment from "moment";
 
 export const Table = () => {
   const [products, setProducts] = useState([]);
@@ -32,6 +35,22 @@ export const Table = () => {
   const [productId, setProductId] = useState("");
   ////////////////////////////////////////////////
   const [openx, setOpenx] = React.useState(false);
+  const [openDialogConfirm, setOpenDialogConfirm] = React.useState(false);
+
+  const getListProducts = async () => {
+    const response = await listProducts();
+    console.log(response);
+    setProducts(response);
+  };
+
+  const handleClickOpenDialogConfirm = (product: Product) => {
+    setOpenDialogConfirm(true);
+    setProductId(product.id);
+  };
+
+  const handleCloseDialogConfirm = () => {
+    setOpenDialogConfirm(false);
+  };
 
   const handleClickOpen = async (product: Product) => {
     setOpenx(true);
@@ -41,16 +60,17 @@ export const Table = () => {
     setProductId(product.id);
   };
 
+  const deleteConfirmDialog = async () => {
+    await deleteProductbyId(productId);
+    getListProducts();
+    setOpenDialogConfirm(false);
+  };
+
   const handleClose = () => {
     setOpenx(false);
   };
   //////////////////////////////////////////////////
   useEffect(() => {
-    const getListProducts = async () => {
-      const response = await listProducts();
-      console.log(response);
-      setProducts(response);
-    };
     getListProducts();
   }, []);
 
@@ -62,11 +82,6 @@ export const Table = () => {
       price: editPrice,
     });
     console.log(response);
-    const getListProducts = async () => {
-      const response = await listProducts();
-      console.log(response);
-      setProducts(response);
-    };
     getListProducts();
     handleClose();
   };
@@ -78,7 +93,7 @@ export const Table = () => {
           <TableHead>
             <TableRow>
               <TableCell>ID</TableCell>
-              <TableCell align="right">Nombre</TableCell>
+              <TableCell>Nombre</TableCell>
               <TableCell align="right">Precio</TableCell>
               <TableCell align="right">Activo</TableCell>
               <TableCell align="right">Fecha Creacion</TableCell>
@@ -94,10 +109,18 @@ export const Table = () => {
                 <TableCell component="th" scope="row">
                   {idx + 1}
                 </TableCell>
-                <TableCell align="right">{product.name}</TableCell>
-                <TableCell align="right">{product.price}</TableCell>
-                <TableCell align="right">{product.active}</TableCell>
-                <TableCell align="right">{product.createdAt}</TableCell>
+                <TableCell>{product.name}</TableCell>
+                <TableCell align="right">{product.price} Bs.</TableCell>
+                <TableCell align="right">{
+                  product.active?
+                    <Chip label="Activo" color="success" />
+                  :
+                    <Chip label="Desactivado" color="danger" />
+
+                }</TableCell>
+                <TableCell align="right">
+                  {moment(product.createdAt).format("DD/MM/YYYY HH:mm")}
+                </TableCell>
                 <TableCell>
                   <Button
                     variant="outlined"
@@ -108,7 +131,13 @@ export const Table = () => {
                   >
                     Editar
                   </Button>
-                  <Button variant="outlined" size="small">
+                  <Button
+                    variant="outlined"
+                    size="small"
+                    onClick={() => {
+                      handleClickOpenDialogConfirm(product);
+                    }}
+                  >
                     Eliminar
                   </Button>
                 </TableCell>
@@ -117,6 +146,7 @@ export const Table = () => {
           </TableBody>
         </MuiTable>
       </TableContainer>
+
       <Dialog open={openx} onClose={handleClose}>
         <DialogTitle>Editar Producto</DialogTitle>
         <DialogContent>
@@ -154,6 +184,26 @@ export const Table = () => {
           <Button onClick={handleClose}>Cancelar</Button>
           <Button type="submit" form="subscription-form">
             Editar
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      <Dialog
+        open={openDialogConfirm}
+        onClose={handleClose}
+        aria-labelledby="alert-dialog-title"
+        aria-describedby="alert-dialog-description"
+      >
+        <DialogTitle id="alert-dialog-title">Eliminar Producto?</DialogTitle>
+        <DialogContent>
+          <DialogContentText id="alert-dialog-description">
+            Una vez eliminado este producto no podra ser rescatado
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleCloseDialogConfirm}>Cancelar</Button>
+          <Button onClick={deleteConfirmDialog} autoFocus>
+            Eliminar
           </Button>
         </DialogActions>
       </Dialog>
