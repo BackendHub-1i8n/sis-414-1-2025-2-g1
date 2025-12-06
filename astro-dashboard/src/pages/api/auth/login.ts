@@ -1,4 +1,5 @@
 import { instanceBackendNet } from "@/lib/config";
+import { setTokenAndPermissions } from "@/lib/control.permission";
 import type { IReponseApi } from "@/lib/interfaces/api.interface";
 import type { APIRoute } from "astro";
 
@@ -24,6 +25,7 @@ export const POST: APIRoute = async ({ request, cookies }) => {
     };
 
     const accessToken = data.result?.token;
+    const permissions = setTokenAndPermissions(data.result?.token);
     if (accessToken) {
       //GUARDARMOS EL TOKEN EN UNA CLAVE O PROPIEDAD DE TIPO COOKIE QUE SE LLAME accessToken
       cookies.set("accessToken", accessToken, {
@@ -40,6 +42,7 @@ export const POST: APIRoute = async ({ request, cookies }) => {
         user: data.result.userId,
         name: data.result.name,
         email: data.result.email,
+        permissions,
       }),
       {
         status: 200,

@@ -27,6 +27,7 @@ import React, { useEffect, useState } from "react";
 import Paper from "@mui/material/Paper";
 import type { Product } from "@/lib/interfaces/product.interface";
 import moment from "moment";
+import { controlPermisosFrontend } from "@/lib/control.permission";
 
 export const Table = () => {
   const [products, setProducts] = useState([]);
@@ -111,35 +112,47 @@ export const Table = () => {
                 </TableCell>
                 <TableCell>{product.name}</TableCell>
                 <TableCell align="right">{product.price} Bs.</TableCell>
-                <TableCell align="right">{
-                  product.active?
+                <TableCell align="right">
+                  {product.active ? (
                     <Chip label="Activo" color="success" />
-                  :
+                  ) : (
                     <Chip label="Desactivado" color="danger" />
-
-                }</TableCell>
+                  )}
+                </TableCell>
                 <TableCell align="right">
                   {moment(product.createdAt).format("DD/MM/YYYY HH:mm")}
                 </TableCell>
                 <TableCell>
-                  <Button
-                    variant="outlined"
-                    size="small"
-                    onClick={() => {
-                      handleClickOpen(product);
-                    }}
-                  >
-                    Editar
-                  </Button>
-                  <Button
-                    variant="outlined"
-                    size="small"
-                    onClick={() => {
-                      handleClickOpenDialogConfirm(product);
-                    }}
-                  >
-                    Eliminar
-                  </Button>
+                  {controlPermisosFrontend(
+                    ["administrar-usuarios", "administrar-permisos"],
+                    "all"
+                  ) ? (
+                    <Button
+                      variant="outlined"
+                      size="small"
+                      onClick={() => {
+                        handleClickOpen(product);
+                      }}
+                    >
+                      Editar
+                    </Button>
+                  ) : (
+                    ""
+                  )}
+
+                  {controlPermisosFrontend(["administrar-usuarios"]) ? (
+                    <Button
+                      variant="outlined"
+                      size="small"
+                      onClick={() => {
+                        handleClickOpenDialogConfirm(product);
+                      }}
+                    >
+                      Eliminar
+                    </Button>
+                  ) : (
+                    ""
+                  )}
                 </TableCell>
               </TableRow>
             ))}

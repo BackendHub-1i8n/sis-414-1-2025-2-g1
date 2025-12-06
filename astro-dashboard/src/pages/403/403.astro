@@ -1,0 +1,14 @@
+---
+import DashboardLayout from "@/layouts/DashboardLayout.astro";
+
+const { cookies, redirect } = Astro;
+const accessToken = cookies.get("accessToken");
+
+if (!accessToken) {
+  return redirect("/auth/login");
+}
+---
+
+<DashboardLayout title="Dashboard | Teams">
+  <h1 class="pt-5 lg:pl-72">ACCESO DENEGADO</h1>
+</DashboardLayout>

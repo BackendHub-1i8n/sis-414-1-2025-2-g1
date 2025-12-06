@@ -1,5 +1,6 @@
 ---
 import DashboardLayout from "@/layouts/DashboardLayout.astro";
+import { controlPermisosFrontend } from "@/lib/control.permission";
 
 const { cookies, redirect } = Astro;
 const accessToken = cookies.get("accessToken");
@@ -7,8 +8,13 @@ const accessToken = cookies.get("accessToken");
 if (!accessToken) {
   return redirect("/auth/login");
 }
+
+const checkAccess = controlPermisosFrontend("administrar-usuarios");
+if(!checkAccess){
+  return redirect("/403/403");
+}
 ---
 
 <DashboardLayout title="Dashboard | Teams">
-  <h1 class="pt-5 lg:pl-72">Hello from the Dashboard calendar page!</h1>
+  <h1 class="pt-5 lg:pl-72">CREAR CATEGORIA</h1>
 </DashboardLayout>
